@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin – Dalia Florería</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dalia: { 50:'#F3FAF6', 100:'#E2F3EA', 200:'#C3E5D4', 500:'#128252', 600:'#0E7A4B', 700:'#0A613B', 800:'#084D2F', 900:'#063621' },
+            ink: { DEFAULT:'#132A1F', muted:'#4E6B5D' },
+            yape: { DEFAULT:'#742284', light:'#F6ECF8' }
+          },
+          fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #F4F9F6; color: #132A1F; font-family: 'Inter', sans-serif; }
+    .tab-btn.active { background: #0E7A4B; color: #fff; border-color: #0E7A4B; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <div id="loginGate" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white border border-dalia-200 rounded-2xl shadow-xl w-full max-w-sm p-6 text-center space-y-4">
+      <img src="assets/logo.jpg" alt="Dalia Florería" class="h-20 mx-auto object-contain rounded-lg" />
+      <div>
+        <h1 class="font-serif text-2xl font-bold text-ink">Panel de Administración</h1>
+        <p class="text-xs text-ink-muted mt-1">Ingresa tu clave para editar productos, precios y banner</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-3 text-left">
+        <div>
+          <label for="pinInput" class="block text-xs font-semibold text-ink-muted mb-1">Clave de acceso</label>
+          <input id="pinInput" type="password" placeholder="Ingresa tu clave" autofocus
+                 class="w-full bg-dalia-50 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <p id="loginError" class="hidden text-xs text-red-600 font-medium">Clave incorrecta. Intenta nuevamente.</p>
+        <button type="submit" class="w-full bg-dalia-600 hover:bg-dalia-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition-colors">
+          Entrar al Panel
+        </button>
+      </form>
+      <a href="index.html" class="inline-block text-xs text-dalia-700 hover:underline">← Volver a la tienda</a>
+    </div>
+  </div>
+
+  <div id="adminApp" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-white border-b border-dalia-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="assets/logo.jpg" alt="Dalia Florería" class="h-10 w-auto object-contain rounded" />
+          <div>
+            <h1 class="font-serif text-xl font-bold text-dalia-800 leading-none">Admin · Dalia Florería</h1>
+            <p id="unsavedStatus" class="text-[11px] text-ink-muted mt-0.5">Cambios guardados en vista previa local</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" target="_blank"
+             class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 px-3 py-2 rounded-xl transition-colors">
+            <i class="fas fa-eye"></i> Ver tienda
+          </a>
+          <button type="button" onclick="downloadProductsJs()"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-600 hover:bg-dalia-700 text-white px-3 py-2 rounded-xl shadow-sm transition-colors">
+            <i class="fas fa-download"></i> Descargar products.js
+          </button>
+          <button type="button" onclick="downloadConfigJs()"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-800 hover:bg-dalia-900 text-white px-3 py-2 rounded-xl shadow-sm transition-colors">
+            <i class="fas fa-download"></i> Descargar config.js
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
+        <button type="button" onclick="switchTab('products')" id="tab-products"
+                class="tab-btn active text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-dalia-200 bg-white text-ink transition-colors whitespace-nowrap">
+          <i class="fas fa-boxes-stacked mr-1.5"></i>Productos (<span id="totalProdCount">0</span>)
+        </button>
+        <button type="button" onclick="switchTab('banner')" id="tab-banner"
+                class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-dalia-200 bg-white text-ink transition-colors whitespace-nowrap">
+          <i class="fas fa-image mr-1.5"></i>Banner Principal
+        </button>
+        <button type="button" onclick="switchTab('settings')" id="tab-settings"
+                class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-dalia-200 bg-white text-ink transition-colors whitespace-nowrap">
+          <i class="fas fa-sliders mr-1.5"></i>Pagos y Datos
+        </button>
+        <button type="button" onclick="resetToOriginalFiles()"
+                class="ml-auto text-xs text-red-600 hover:underline px-2 py-1 whitespace-nowrap">
+          Restaurar originales
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <!-- Info Banner -->
+      <div class="mb-5 bg-dalia-50 border border-dalia-200 rounded-xl px-4 py-3 text-xs text-ink-muted flex items-start gap-2.5">
+        <i class="fas fa-circle-info text-dalia-600 mt-0.5"></i>
+        <p>
+          Todo lo que edites aquí se ve al instante al abrir <strong>«Ver tienda»</strong>. Cuando termines tus cambios, descarga
+          <strong>products.js</strong> y/o <strong>config.js</strong> y reemplázalos dentro de tu carpeta <code>data/</code> al subir a <strong>www.daliafloreria.com</strong>.
+        </p>
+      </div>
+
+      <!-- TAB 1: PRODUCTOS -->
+      <section id="panel-products" class="space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-4 rounded-2xl border border-dalia-200">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <input id="adminSearch" type="text" placeholder="Buscar producto por nombre o descripción..."
+                   oninput="renderAdminProducts()"
+                   class="flex-1 bg-dalia-50 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2 text-sm outline-none" />
+            <select id="adminCatFilter" onchange="renderAdminProducts()"
+                    class="bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-sm outline-none">
+              <option value="all">Todas las secciones</option>
+              <option value="lagrimas">Lágrimas de piso</option>
+              <option value="pedestal">Parantes medianos</option>
+              <option value="coronas">Coronas y trípodes, donas</option>
+              <option value="corazones">Corazones</option>
+              <option value="mantos">Mantos</option>
+              <option value="azul">Azul</option>
+            </select>
+          </div>
+          <button type="button" onclick="openProductEditor(null)"
+                  class="inline-flex items-center justify-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+            <i class="fas fa-plus"></i> Nuevo producto
+          </button>
+        </div>
+
+        <div id="adminProductGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 2: BANNER PRINCIPAL -->
+      <section id="panel-banner" class="hidden space-y-5">
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-dalia-200 p-5 space-y-4">
+            <h2 class="font-serif text-2xl font-bold text-ink">Editar Banner Principal</h2>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Imagen de fondo del banner</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="cfgHeroBanner" type="text" oninput="syncBannerPreview()"
+                       class="flex-1 bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-xs outline-none" />
+                <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 bg-dalia-100 hover:bg-dalia-200 text-dalia-800 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors">
+                  <i class="fas fa-upload"></i> Subir imagen
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadImageToInput(event, 'cfgHeroBanner', 1400, syncBannerPreview)" />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Etiqueta superior</label>
+              <input id="cfgHeroBadge" type="text" oninput="syncBannerPreview()"
+                     class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Título principal</label>
+              <input id="cfgHeroTitle" type="text" oninput="syncBannerPreview()"
+                     class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Subtítulo / Descripción</label>
+              <textarea id="cfgHeroSubtitle" rows="3" oninput="syncBannerPreview()"
+                        class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+            </div>
+
+            <button type="button" onclick="saveConfigFromForm()"
+                    class="w-full bg-dalia-600 hover:bg-dalia-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition-colors">
+              <i class="fas fa-save mr-1.5"></i>Guardar cambios del banner
+            </button>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="bg-white rounded-2xl border border-dalia-200 p-5 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-ink-muted">Vista previa del banner</h3>
+            <div id="bannerPreviewBox" class="rounded-2xl p-6 text-white min-h-[260px] flex flex-col justify-center bg-cover bg-center space-y-3">
+              <span id="prevBadge" class="inline-block self-start bg-white/15 border border-white/25 rounded-full px-3 py-1 text-[11px]"></span>
+              <h4 id="prevTitle" class="font-serif text-3xl font-bold leading-tight"></h4>
+              <p id="prevSub" class="text-xs text-dalia-100/90 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PAGOS Y DATOS -->
+      <section id="panel-settings" class="hidden">
+        <div class="bg-white rounded-2xl border border-dalia-200 p-5 sm:p-6 max-w-2xl space-y-4">
+          <h2 class="font-serif text-2xl font-bold text-ink">Datos de Pago y Tienda</h2>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Nombre de la tienda</label>
+              <input id="cfgName" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Dominio (URL)</label>
+              <input id="cfgSiteUrl" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">WhatsApp (solo números con 51)</label>
+              <input id="cfgWspNum" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">WhatsApp visible</label>
+              <input id="cfgWspDisplay" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Número Yape</label>
+              <input id="cfgYapeNum" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Titular de Yape</label>
+              <input id="cfgYapeHolder" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Correo para pedidos en efectivo</label>
+              <input id="cfgEmail" type="email" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">Clave de acceso al Panel Admin</label>
+              <input id="cfgAdminPin" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted mb-1">Imagen QR de Yape</label>
+            <div class="flex items-center gap-3">
+              <img id="cfgYapeQrPreview" src="assets/yape-qr.jpg" alt="QR Yape" class="w-16 h-16 object-cover rounded-xl border border-dalia-200" />
+              <div class="flex-1 flex flex-col sm:flex-row gap-2">
+                <input id="cfgYapeQr" type="text" oninput="document.getElementById('cfgYapeQrPreview').src=this.value"
+                       class="flex-1 bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-xs outline-none" />
+                <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 bg-yape-light hover:bg-yape/20 text-yape text-xs font-semibold px-3.5 py-2 rounded-xl">
+                  <i class="fas fa-upload"></i> Subir nuevo QR
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadImageToInput(event, 'cfgYapeQr', 700, () => document.getElementById('cfgYapeQrPreview').src = document.getElementById('cfgYapeQr').value)" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="saveConfigFromForm()"
+                  class="w-full bg-dalia-600 hover:bg-dalia-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition-colors">
+            <i class="fas fa-save mr-1.5"></i>Guardar configuración
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="prodModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dalia-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeProductEditor()">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92dvh] overflow-y-auto p-5 sm:p-6 space-y-4" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between border-b border-dalia-100 pb-3">
+          <h3 id="prodModalTitle" class="font-serif text-2xl font-bold text-ink">Editar producto</h3>
+          <button type="button" onclick="closeProductEditor()" class="p-1.5 text-ink-muted hover:text-ink"><i class="fas fa-times"></i></button>
+        </div>
+
+        <input type="hidden" id="editProdId" />
+
+        <div class="flex items-center gap-4">
+          <img id="editProdImgPreview" src="" alt="Vista previa" class="w-24 h-24 rounded-xl object-contain bg-white border border-dalia-200 p-1 flex-shrink-0" />
+          <div class="flex-1 space-y-2">
+            <label class="block text-xs font-semibold text-ink-muted">Foto del producto</label>
+            <input id="editProdImage" type="text" placeholder="Ruta o URL de imagen"
+                   oninput="document.getElementById('editProdImgPreview').src = this.value"
+                   class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-xs outline-none" />
+            <label class="cursor-pointer inline-flex items-center gap-1.5 bg-dalia-100 hover:bg-dalia-200 text-dalia-800 text-xs font-semibold px-3 py-1.5 rounded-lg">
+              <i class="fas fa-camera"></i> Subir foto desde PC / celular
+              <input type="file" accept="image/*" class="hidden" onchange="uploadImageToInput(event, 'editProdImage', 900, () => document.getElementById('editProdImgPreview').src = document.getElementById('editProdImage').value)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted mb-1">Nombre del arreglo *</label>
+            <input id="editProdName" type="text" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted mb-1">Precio (S/) *</label>
+            <input id="editProdPrice" type="number" step="0.01" min="0" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted mb-1">Sección del catálogo</label>
+            <select id="editProdCategory" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-sm outline-none">
+              <option value="lagrimas">Lágrimas de piso</option>
+              <option value="pedestal">Parantes medianos</option>
+              <option value="coronas">Coronas y trípodes, donas</option>
+              <option value="corazones">Corazones</option>
+              <option value="mantos">Mantos</option>
+              <option value="cruces">Cruces</option>
+              <option value="arreglos">Arreglos</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted mb-1">Etiqueta destacada (opcional)</label>
+            <select id="editProdBadge" class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-sm outline-none">
+              <option value="">Ninguna</option>
+              <option value="Popular">Popular</option>
+              <option value="Destacado">Destacado</option>
+              <option value="Premium">Premium</option>
+              <option value="Nuevo">Nuevo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-ink-muted mb-1">Descripción y medidas</label>
+          <textarea id="editProdDesc" rows="3" placeholder="Ej. Con rosas blancas, liliums, hortensias y follaje (Alt: 1.80m)."
+                    class="w-full bg-dalia-50 border border-dalia-200 rounded-xl px-3 py-2 text-sm outline-none resize-none"></textarea>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm font-medium text-ink cursor-pointer">
+          <input id="editProdBlue" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+          <span>Mostrar también en la sección <strong class="text-blue-700">Azul</strong></span>
+        </label>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="saveProductFromModal()"
+                  class="flex-1 bg-dalia-600 hover:bg-dalia-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition-colors">
+            Guardar producto
+          </button>
+          <button type="button" onclick="closeProductEditor()"
+                  class="px-4 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-ink font-semibold rounded-xl text-sm">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="bg-dalia-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+      <i class="fas fa-check-circle text-[#25D366]"></i>
+      <span id="toastMsg">Guardado</span>
+    </div>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script>
+    const CONFIG_KEY = 'dalia_admin_config_preview';
+    const PRODUCTS_KEY = 'dalia_admin_products_preview';
+    const AUTH_KEY = 'dalia_admin_authed';
+
+    let config = loadConfig();
+    let products = loadProducts();
+
+    function loadConfig() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null'); } catch {}
+      return Object.assign({}, window.STORE_CONFIG || {}, saved || {});
+    }
+
+    function loadProducts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PRODUCTS_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch {}
+      return Array.isArray(window.CATALOG_PRODUCTS) ? JSON.parse(JSON.stringify(window.CATALOG_PRODUCTS)) : [];
+    }
+
+    function persistLocal() {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+      } catch (e) {
+        alert('El almacenamiento local del navegador está lleno por imágenes muy grandes. Descarga products.js y config.js para guardar tus cambios.');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim();
+      const expected = config.adminPin || 'dalia2026';
+      if (pin === expected) {
+        sessionStorage.setItem(AUTH_KEY, '1');
+        showAdminApp();
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    }
+
+    function showAdminApp() {
+      document.getElementById('loginGate').classList.add('hidden');
+      document.getElementById('adminApp').classList.remove('hidden');
+      populateConfigForms();
+      renderAdminProducts();
+    }
+
+    function switchTab(tab) {
+      ['products', 'banner', 'settings'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    const CAT_LABELS = {
+      lagrimas: 'Lágrima Fúnebre',
+      pedestal: 'Parante Mediano',
+      coronas: 'Corona Fúnebre',
+      corazones: 'Corazón Fúnebre',
+      mantos: 'Manto Fúnebre',
+      cruces: 'Cruz Fúnebre',
+      arreglos: 'Arreglo Floral'
+    };
+
+    function renderAdminProducts() {
+      const grid = document.getElementById('adminProductGrid');
+      const q = (document.getElementById('adminSearch').value || '').toLowerCase().trim();
+      const cat = document.getElementById('adminCatFilter').value;
+      document.getElementById('totalProdCount').textContent = products.length;
+
+      const list = products.filter(p => {
+        const matchCat = cat === 'all' ? true : cat === 'azul' ? Boolean(p.isBlue) : p.category === cat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = list.map(p => `
+        <div class="bg-white rounded-2xl border border-dalia-200 p-3.5 flex gap-3 items-start shadow-sm">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"
+               class="w-20 h-20 rounded-xl object-contain bg-white border border-dalia-100 p-1 flex-shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-dalia-50 text-dalia-700">${escapeHtml(p.categoryLabel || p.category)}</span>
+              ${p.isBlue ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Azul</span>` : ''}
+            </div>
+            <h3 class="font-serif text-base font-bold text-ink leading-tight mt-1 truncate">${escapeHtml(p.name)}</h3>
+            <p class="text-sm font-bold text-dalia-700 mt-0.5">S/ ${Number(p.price).toFixed(2)}</p>
+            <div class="flex gap-2 mt-2.5">
+              <button type="button" onclick="openProductEditor(${p.id})"
+                      class="flex-1 text-xs font-semibold bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 py-1.5 rounded-lg">
+                <i class="fas fa-pen mr-1"></i>Editar
+              </button>
+              <button type="button" onclick="deleteProduct(${p.id})"
+                      class="px-2.5 text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 py-1.5 rounded-lg" title="Eliminar">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProductEditor(id) {
+      const p = id !== null ? products.find(x => x.id === id) : null;
+      document.getElementById('prodModalTitle').textContent = p ? 'Editar producto' : 'Nuevo producto';
+      document.getElementById('editProdId').value = p ? p.id : '';
+      document.getElementById('editProdName').value = p ? p.name : '';
+      document.getElementById('editProdPrice').value = p ? p.price : '';
+      document.getElementById('editProdCategory').value = p ? p.category : 'coronas';
+      document.getElementById('editProdBadge').value = (p && p.badge) ? p.badge : '';
+      document.getElementById('editProdDesc').value = p ? (p.description || '') : '';
+      document.getElementById('editProdBlue').checked = p ? Boolean(p.isBlue) : false;
+      document.getElementById('editProdImage').value = p ? p.image : 'assets/logo.jpg';
+      document.getElementById('editProdImgPreview').src = p ? p.image : 'assets/logo.jpg';
+      document.getElementById('prodModal').classList.remove('hidden');
+    }
+
+    function closeProductEditor() {
+      document.getElementById('prodModal').classList.add('hidden');
+    }
+
+    function saveProductFromModal() {
+      const idRaw = document.getElementById('editProdId').value;
+      const name = document.getElementById('editProdName').value.trim();
+      const price = parseFloat(document.getElementById('editProdPrice').value);
+      const category = document.getElementById('editProdCategory').value;
+      const badge = document.getElementById('editProdBadge').value || null;
+      const description = document.getElementById('editProdDesc').value.trim();
+      const isBlue = document.getElementById('editProdBlue').checked;
+      const image = document.getElementById('editProdImage').value.trim() || 'assets/logo.jpg';
+
+      if (!name || isNaN(price) || price < 0) {
+        alert('Por favor ingresa un nombre y un precio válido.');
+        return;
+      }
+
+      if (idRaw) {
+        const idx = products.findIndex(x => x.id === Number(idRaw));
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name, price, category,
+            categoryLabel: CAT_LABELS[category] || products[idx].categoryLabel,
+            badge, description, isBlue, image
+          };
+        }
+      } else {
+        const nextId = products.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1;
+        products.unshift({
+          id: nextId,
+          category,
+          categoryLabel: CAT_LABELS[category] || 'Arreglo',
+          name, description, flowers: [], price, badge, image, isBlue
+        });
+      }
+
+      persistLocal();
+      renderAdminProducts();
+      closeProductEditor();
+      showToast('Producto guardado en vista previa');
+    }
+
+    function deleteProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p || !confirm(`¿Eliminar "${p.name}" del catálogo?`)) return;
+      products = products.filter(x => x.id !== id);
+      persistLocal();
+      renderAdminProducts();
+      showToast('Producto eliminado');
+    }
+
+    function populateConfigForms() {
+      document.getElementById('cfgHeroBanner').value = config.heroBannerImage || 'assets/hero-banner.jpg';
+      document.getElementById('cfgHeroBadge').value = config.heroBadge || '';
+      document.getElementById('cfgHeroTitle').value = config.heroTitle || '';
+      document.getElementById('cfgHeroSubtitle').value = config.heroSubtitle || '';
+      document.getElementById('cfgName').value = config.name || '';
+      document.getElementById('cfgSiteUrl').value = config.siteUrl || '';
+      document.getElementById('cfgWspNum').value = config.whatsappNumber || '';
+      document.getElementById('cfgWspDisplay').value = config.whatsappDisplay || '';
+      document.getElementById('cfgYapeNum').value = config.yapeNumber || '';
+      document.getElementById('cfgYapeHolder').value = config.yapeHolder || '';
+      document.getElementById('cfgEmail').value = config.email || '';
+      document.getElementById('cfgAdminPin').value = config.adminPin || 'dalia2026';
+      document.getElementById('cfgYapeQr').value = config.yapeQrImage || 'assets/yape-qr.jpg';
+      document.getElementById('cfgYapeQrPreview').src = config.yapeQrImage || 'assets/yape-qr.jpg';
+      syncBannerPreview();
+    }
+
+    function syncBannerPreview() {
+      const img = document.getElementById('cfgHeroBanner').value.trim() || 'assets/hero-banner.jpg';
+      document.getElementById('bannerPreviewBox').style.backgroundImage =
+        `linear-gradient(105deg, rgba(6,54,33,0.84) 0%, rgba(8,77,47,0.62) 48%, rgba(6,54,33,0.72) 100%), url('${img}')`;
+      document.getElementById('prevBadge').textContent = document.getElementById('cfgHeroBadge').value;
+      document.getElementById('prevTitle').textContent = document.getElementById('cfgHeroTitle').value;
+      document.getElementById('prevSub').textContent = document.getElementById('cfgHeroSubtitle').value;
+    }
+
+    function saveConfigFromForm() {
+      config = {
+        ...config,
+        heroBannerImage: document.getElementById('cfgHeroBanner').value.trim(),
+        heroBadge: document.getElementById('cfgHeroBadge').value.trim(),
+        heroTitle: document.getElementById('cfgHeroTitle').value.trim(),
+        heroSubtitle: document.getElementById('cfgHeroSubtitle').value.trim(),
+        name: document.getElementById('cfgName').value.trim(),
+        siteUrl: document.getElementById('cfgSiteUrl').value.trim(),
+        whatsappNumber: document.getElementById('cfgWspNum').value.trim(),
+        whatsappDisplay: document.getElementById('cfgWspDisplay').value.trim(),
+        yapeNumber: document.getElementById('cfgYapeNum').value.trim(),
+        yapeHolder: document.getElementById('cfgYapeHolder').value.trim(),
+        email: document.getElementById('cfgEmail').value.trim(),
+        adminPin: document.getElementById('cfgAdminPin').value.trim() || 'dalia2026',
+        yapeQrImage: document.getElementById('cfgYapeQr').value.trim(),
+      };
+      persistLocal();
+      showToast('Configuración guardada en vista previa');
+    }
+
+    function uploadImageToInput(event, targetInputId, maxWidth, onDone) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById(targetInputId).value = dataUrl;
+          if (onDone) onDone();
+          showToast('Imagen cargada');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function triggerDownload(filename, content) {
+      const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadProductsJs() {
+      triggerDownload('products.js', `window.CATALOG_PRODUCTS = ${JSON.stringify(products)};\n`);
+      showToast('products.js descargado (cópialo en data/)');
+    }
+
+    function downloadConfigJs() {
+      saveConfigFromForm();
+      triggerDownload('config.js', `window.STORE_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
+      showToast('config.js descargado (cópialo en data/)');
+    }
+
+    function resetToOriginalFiles() {
+      if (!confirm('¿Descartar los cambios locales y volver a los archivos originales de data/?')) return;
+      localStorage.removeItem(CONFIG_KEY);
+      localStorage.removeItem(PRODUCTS_KEY);
+      location.reload();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    if (sessionStorage.getItem(AUTH_KEY) === '1') {
+      showAdminApp();
+    }
+  </script>
+</body>
+</html>

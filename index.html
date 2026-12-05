@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dalia Florería – Tienda Virtual de Arreglos Fúnebres en Lima</title>
+  <meta name="description" content="Dalia Florería – Lágrimas de piso, parantes medianos, coronas, trípodes, donas, corazones y mantos fúnebres en Lima. Pago con Yape, contra entrega por WhatsApp o efectivo." />
+  <link rel="canonical" href="https://www.daliafloreria.com/" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dalia: {
+              50:  '#F3FAF6',
+              100: '#E2F3EA',
+              200: '#C3E5D4',
+              500: '#128252',
+              600: '#0E7A4B',
+              700: '#0A613B',
+              800: '#084D2F',
+              900: '#063621',
+            },
+            ink: {
+              DEFAULT: '#132A1F',
+              muted:   '#4E6B5D',
+            },
+            yape: {
+              DEFAULT: '#742284',
+              dark:    '#5A1967',
+              light:   '#F6ECF8',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F6FBF8;
+      color: #132A1F;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F3FAF6; }
+    ::-webkit-scrollbar-thumb { background: #9FD0B9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0E7A4B; }
+
+    .hero-bg {
+      background-color: #063621;
+      background-image:
+        linear-gradient(105deg, rgba(6, 54, 33, 0.84) 0%, rgba(8, 77, 47, 0.62) 48%, rgba(6, 54, 33, 0.72) 100%),
+        url('assets/hero-banner.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .product-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(8, 77, 47, 0.12);
+      border-color: #8AC8AA;
+    }
+
+    .cat-pill.active {
+      background-color: #0E7A4B;
+      color: #FFFFFF;
+      border-color: #0E7A4B;
+      box-shadow: 0 6px 16px rgba(14, 122, 75, 0.22);
+    }
+    .cat-pill.active .cat-count {
+      background-color: rgba(255,255,255,0.22);
+      color: #FFFFFF;
+    }
+    .cat-pill.blue-pill.active {
+      background-color: #1D4ED8;
+      border-color: #1D4ED8;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .pay-card {
+      transition: all 0.2s ease;
+    }
+    .pay-card.selected-yape {
+      border-color: #742284;
+      background-color: #FAF2FC;
+      box-shadow: 0 0 0 2px rgba(116, 34, 132, 0.16);
+    }
+    .pay-card.selected-contraentrega {
+      border-color: #16A34A;
+      background-color: #F0FDF4;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+    }
+    .pay-card.selected-efectivo {
+      border-color: #0E7A4B;
+      background-color: #F3FAF6;
+      box-shadow: 0 0 0 2px rgba(14, 122, 75, 0.16);
+    }
+
+    .hero-pay-pill.active {
+      background: #FFFFFF;
+      color: #132A1F;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      transform: translateY(-2px);
+    }
+    .hero-pay-pill.active .hero-pay-sub {
+      color: #4E6B5D;
+    }
+
+    @keyframes waPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+      70%  { box-shadow: 0 0 0 12px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+    .wa-pulse { animation: waPulse 2.2s infinite; }
+
+    .drawer-panel { transition: transform 0.3s cubic-bezier(.4,0,.2,1); }
+    .modal-panel  { transition: transform 0.25s cubic-bezier(.4,0,.2,1), opacity 0.25s ease; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #catalogo { scroll-margin-top: 84px; }
+
+    #pageLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #pageLoader.loader-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-stage {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .loader-ring-bg {
+      fill: none;
+      stroke: #E2F3EA;
+      stroke-width: 2.5;
+    }
+    .loader-ring-fill {
+      fill: none;
+      stroke: #0E7A4B;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 0.12s linear;
+    }
+    .loader-flower-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+    }
+    .loader-flower-ghost,
+    .loader-flower-real {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .loader-flower-ghost {
+      opacity: 0.14;
+      filter: grayscale(100%);
+    }
+    .loader-flower-real {
+      clip-path: circle(0% at 50% 50%);
+      transform: scale(0.84) rotate(-20deg);
+      transform-origin: center center;
+      transition: clip-path 0.12s linear, transform 0.16s ease-out;
+    }
+    .loader-brand {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .loader-brand.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- PANTALLA DE CARGA -->
+  <div id="pageLoader" aria-label="Cargando Dalia Florería">
+    <div class="loader-stage">
+      <svg class="loader-ring" viewBox="0 0 156 156">
+        <circle class="loader-ring-bg" cx="78" cy="78" r="70"></circle>
+        <circle id="loaderRingFill" class="loader-ring-fill" cx="78" cy="78" r="70"></circle>
+      </svg>
+      <div class="loader-flower-wrap">
+        <img src="assets/dalia-emblem.png" alt="" class="loader-flower-ghost" />
+        <img id="loaderFlowerReal" src="assets/dalia-emblem.png" alt="Dalia Florería" class="loader-flower-real" />
+      </div>
+    </div>
+    <div id="loaderBrand" class="loader-brand">
+      <div class="font-serif text-2xl font-bold tracking-[0.16em] text-dalia-700 leading-none">DALIA</div>
+      <div class="text-[10px] font-semibold tracking-[0.34em] text-dalia-600/80 uppercase mt-1">FLORERÍA</div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-dalia-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[74px] gap-3">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 flex-shrink-0 group">
+          <img src="assets/logo.jpg" alt="Dalia Florería"
+               class="h-12 sm:h-14 w-auto object-contain rounded-lg" />
+          <div class="hidden sm:flex flex-col leading-tight">
+            <span class="font-serif text-xl font-bold text-dalia-700 tracking-wide">DALIA FLORERÍA</span>
+            <span class="text-[11px] text-ink-muted font-medium">Atención 24/7 · Lima</span>
+          </div>
+        </a>
+
+        <!-- Desktop Search -->
+        <div class="hidden md:flex items-center flex-1 max-w-md bg-dalia-50 border border-dalia-200 focus-within:border-dalia-600 rounded-full px-4 py-2 gap-2.5 transition-colors">
+          <i class="fas fa-search text-dalia-600/70 text-xs"></i>
+          <input id="searchInput" type="text" placeholder="Buscar arreglo, flor o color (ej. azul, rosas)..."
+                 class="bg-transparent w-full text-sm outline-none text-ink placeholder-ink-muted/70"
+                 oninput="syncSearch(this.value)" />
+          <button id="clearSearchBtn" onclick="syncSearch('')" class="hidden text-ink-muted hover:text-dalia-700 text-xs">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openTrackingWhatsApp()"
+                  class="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-dalia-700 bg-dalia-100 hover:bg-dalia-200/80 px-3.5 py-2 rounded-full transition-colors">
+            <i class="fab fa-whatsapp text-[#25D366] text-sm"></i>
+            Seguimiento WSP
+          </button>
+
+          <button onclick="openCart()"
+                  class="relative inline-flex items-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-full transition-colors shadow-sm">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="hidden sm:inline">Pedido</span>
+            <span id="cartBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-white text-dalia-700 text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section id="heroSection" class="hero-bg text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+            <span id="heroBadgeText">Atención 24/7 · Entrega rápida en velatorios y domicilios en Lima</span>
+          </div>
+
+          <h1 id="heroTitleText" class="font-serif text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
+            Arreglos Fúnebres con Entrega Garantizada
+          </h1>
+
+          <p id="heroSubtitleText" class="text-dalia-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
+            Elige tu arreglo directamente del catálogo, selecciona cómo prefieres pagar y recibe
+            <strong class="text-white font-semibold">seguimiento en tiempo real por WhatsApp</strong> con foto antes del envío.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalogo"
+               class="inline-flex items-center gap-2 bg-white text-dalia-800 hover:bg-dalia-50 font-semibold text-sm px-5 py-3 rounded-xl shadow-lg transition-all">
+              Ver Catálogo <i class="fas fa-arrow-down text-xs"></i>
+            </a>
+            <button onclick="openTrackingWhatsApp()"
+                    class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5c] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-lg transition-all">
+              <i class="fab fa-whatsapp text-base"></i> Seguimiento por WSP
+            </button>
+          </div>
+        </div>
+
+        <!-- Métodos de pago -->
+        <div class="lg:col-span-6">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-dalia-100">
+                <i class="fas fa-wallet mr-1.5"></i>Elige tu método de pago
+              </span>
+              <span class="text-[11px] text-dalia-100/80">Dedicatoria incluida</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <!-- YAPE -->
+              <div onclick="selectDefaultPayment('yape')" id="heroPay-yape" role="button" tabindex="0"
+                   class="hero-pay-pill cursor-pointer text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yape text-white text-xs font-bold shadow-sm">
+                    Y
+                  </span>
+                  <button type="button" onclick="event.stopPropagation(); openYapeQrModal()"
+                          class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-yape hover:bg-yape-dark text-white transition-colors">
+                    <i class="fas fa-qrcode mr-1"></i>Ver QR
+                  </button>
+                </div>
+                <div class="font-semibold text-sm">Pago por Yape</div>
+                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
+                  Escanea el QR o yapea al <strong class="font-semibold" data-yape-number>942 093 892</strong> y envía tu captura por WhatsApp.
+                </p>
+              </div>
+
+              <!-- CONTRA ENTREGA WSP -->
+              <button type="button" onclick="selectDefaultPayment('contraentrega')" id="heroPay-contraentrega"
+                      class="hero-pay-pill active text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#25D366] text-white text-sm shadow-sm">
+                    <i class="fab fa-whatsapp"></i>
+                  </span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#25D366] text-white">Sin adelanto</span>
+                </div>
+                <div class="font-semibold text-sm">Pago contra entrega</div>
+                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
+                  Directo a WhatsApp. Pagas al recibir por Yape o en efectivo <span class="opacity-90">(efectivo solo en velatorios)</span>.
+                </p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+
+    <!-- Mobile Search -->
+    <div class="md:hidden mb-4">
+      <div class="flex items-center bg-white border border-dalia-200 focus-within:border-dalia-600 rounded-xl px-3.5 py-2.5 gap-2.5 shadow-sm">
+        <i class="fas fa-search text-dalia-600/70 text-xs"></i>
+        <input id="searchInputMobile" type="text" placeholder="Buscar arreglo, flor o color..."
+               class="bg-transparent w-full text-sm outline-none text-ink placeholder-ink-muted/70"
+               oninput="syncSearch(this.value)" />
+      </div>
+    </div>
+
+    <!-- Secciones del Catálogo -->
+    <div class="flex flex-col gap-4 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Catálogo de Productos</h2>
+          <p id="resultsCount" class="text-xs sm:text-sm text-ink-muted mt-0.5">Cargando arreglos...</p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <label for="sortSelect" class="text-xs text-ink-muted font-medium">Ordenar:</label>
+          <select id="sortSelect" onchange="renderProducts()"
+                  class="bg-white border border-dalia-200 rounded-lg px-3 py-1.5 text-xs sm:text-sm text-ink font-medium outline-none focus:border-dalia-600">
+            <option value="default">Destacados</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Categorías -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button type="button" data-filter="all" onclick="setFilter('all')"
+                class="cat-pill active flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
+          <span>Todos</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="all">0</span>
+        </button>
+
+        <button type="button" data-filter="lagrimas" onclick="setFilter('lagrimas')"
+                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
+          <span>Lágrimas de piso</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="lagrimas">0</span>
+        </button>
+
+        <button type="button" data-filter="pedestal" onclick="setFilter('pedestal')"
+                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
+          <span>Parantes medianos</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="pedestal">0</span>
+        </button>
+
+        <button type="button" data-filter="coronas" onclick="setFilter('coronas')"
+                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
+          <span>Coronas y trípodes, donas</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="coronas">0</span>
+        </button>
+
+        <button type="button" data-filter="corazones" onclick="setFilter('corazones')"
+                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
+          <span>Corazones</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="corazones">0</span>
+        </button>
+
+        <button type="button" data-filter="mantos" onclick="setFilter('mantos')"
+                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
+          <span>Mantos</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="mantos">0</span>
+        </button>
+
+        <button type="button" data-filter="azul" onclick="setFilter('azul')"
+                class="cat-pill blue-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blue-200 bg-blue-50/70 text-blue-900 hover:border-blue-500 transition-all">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+          <span>Azul</span>
+          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800" data-count="azul">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Empty Results -->
+    <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-dalia-200">
+      <i class="fas fa-seedling text-4xl text-dalia-500/40 mb-3"></i>
+      <p class="font-serif text-xl font-semibold text-ink">No encontramos arreglos con esa búsqueda</p>
+      <p class="text-sm text-ink-muted mt-1">Prueba otra palabra o vuelve a ver todo el catálogo.</p>
+      <button onclick="resetFilters()" class="mt-4 bg-dalia-600 hover:bg-dalia-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+        Ver todo el catálogo
+      </button>
+    </div>
+  </main>
+
+  <!-- FOOTER COMPACTO -->
+  <footer class="bg-white border-t border-dalia-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.jpg" alt="Dalia Florería" class="h-10 w-auto object-contain rounded" />
+        <div>
+          <p class="font-semibold text-ink">Dalia Florería · Lima, Perú</p>
+          <p>Yape · Pago contra entrega (WhatsApp · efectivo solo en velatorios)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a id="footerWspLink" href="https://wa.me/51942093892" target="_blank" class="font-semibold text-dalia-700 hover:underline flex items-center gap-1.5">
+          <i class="fab fa-whatsapp text-[#25D366] text-base"></i> +51 942 093 892
+        </a>
+        <a id="footerMailLink" href="mailto:pedidos@daliafloreria.com" class="hover:text-dalia-700 flex items-center gap-1.5">
+          <i class="fas fa-envelope text-dalia-600"></i> pedidos@daliafloreria.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <button onclick="openTrackingWhatsApp()"
+          class="fixed bottom-5 right-5 z-40 w-14 h-14 bg-[#25D366] hover:bg-[#1ebe5c] text-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-105 wa-pulse"
+          title="WhatsApp directo y seguimiento">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </button>
+
+  <!-- MODAL DE PEDIDO RÁPIDO (1 PRODUCTO O CARRITO) -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dalia-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeCheckoutModal()">
+      <div id="checkoutPanel" class="modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92dvh] overflow-y-auto p-5 sm:p-6 opacity-0 scale-95" onclick="event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-dalia-100">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-dalia-600">Pedido Rápido · Dalia Florería</span>
+            <h3 id="checkoutTitle" class="font-serif text-2xl font-bold text-ink leading-tight mt-0.5">Finalizar pedido</h3>
+          </div>
+          <button onclick="closeCheckoutModal()" class="p-2 text-ink-muted hover:text-ink rounded-lg">
+            <i class="fas fa-times text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Product Summary -->
+        <div id="checkoutSummary" class="my-4 bg-dalia-50 border border-dalia-200/80 rounded-xl p-3.5"></div>
+
+        <!-- Form View -->
+        <div id="checkoutFormView" class="space-y-4">
+          <!-- Payment Method Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              1. Elige tu método de pago
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="setModalPayment('yape')" id="modalPay-yape"
+                      class="pay-card border border-dalia-200 rounded-xl p-3 text-center bg-white hover:border-yape">
+                <div class="w-8 h-8 mx-auto rounded-lg bg-yape text-white font-bold text-xs flex items-center justify-center mb-1.5">Y</div>
+                <div class="text-xs font-bold text-ink">Pago por Yape</div>
+                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">QR o número + WSP</div>
+              </button>
+
+              <button type="button" onclick="setModalPayment('contraentrega')" id="modalPay-contraentrega"
+                      class="pay-card border border-dalia-200 rounded-xl p-3 text-center bg-white hover:border-green-500">
+                <div class="w-8 h-8 mx-auto rounded-lg bg-[#25D366] text-white text-sm flex items-center justify-center mb-1.5">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="text-xs font-bold text-ink">Pago contra entrega</div>
+                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">Yape o efectivo (solo velatorios)</div>
+              </button>
+            </div>
+
+            <!-- Sub-opción dentro de Contra entrega -->
+            <div id="contraEntregaSubBox" class="hidden mt-2.5 bg-green-50/80 border border-green-200 rounded-xl p-3 space-y-2">
+              <p class="text-[11px] font-semibold text-green-900">¿Cómo prefieres pagar al recibir?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 bg-white border border-green-200 rounded-lg px-2.5 py-2 cursor-pointer text-xs font-medium text-ink">
+                  <input type="radio" name="contraSub" value="yape_entrega" checked class="accent-green-600" />
+                  <span>Yape al recibir</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white border border-green-200 rounded-lg px-2.5 py-2 cursor-pointer text-xs font-medium text-ink">
+                  <input type="radio" name="contraSub" value="efectivo_velatorio" class="accent-green-600" />
+                  <span>Efectivo <span class="text-[10px] text-ink-muted">(solo velatorios)</span></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Dynamic Payment Info Box -->
+            <div id="paymentInfoBox" class="mt-2.5 rounded-xl p-3 text-xs leading-relaxed"></div>
+          </div>
+
+          <!-- Customer & Delivery Details -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink">
+              2. Datos de entrega
+            </label>
+
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="orderName" class="block text-[11px] font-semibold text-ink-muted mb-1">Tu nombre</label>
+                <input id="orderName" type="text" placeholder="Ej. María Quispe"
+                       class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+              <div>
+                <label for="orderPhone" class="block text-[11px] font-semibold text-ink-muted mb-1">Tu WhatsApp (para seguimiento)</label>
+                <input id="orderPhone" type="tel" placeholder="Ej. 987 654 321"
+                       class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="orderDeceased" class="block text-[11px] font-semibold text-ink-muted mb-1">Nombre de la persona fallecida (para ubicar la sala / velatorio)</label>
+              <input id="orderDeceased" type="text" placeholder="Ej. Sr. Juan Pérez Gómez"
+                     class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+
+            <div>
+              <label for="orderRibbon" class="block text-[11px] font-semibold text-ink-muted mb-1">
+                Dedicatoria (opcional)
+              </label>
+              <textarea id="orderRibbon" rows="2" maxlength="140"
+                        placeholder="Ej. Con profundo afecto de la Familia López / Siempre en nuestros corazones."
+                        class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+            </div>
+
+            <div>
+              <label for="orderAddress" class="block text-[11px] font-semibold text-ink-muted mb-1">Dirección de entrega / Velatorio</label>
+              <input id="orderAddress" type="text" placeholder="Dirección, distrito, domicilio o velatorio"
+                     class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+
+            <div>
+              <label for="orderDatetime" class="block text-[11px] font-semibold text-ink-muted mb-1">Fecha y hora aproximada (opcional)</label>
+              <input id="orderDatetime" type="datetime-local"
+                     class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 space-y-2">
+            <button id="checkoutSubmitBtn" type="button" onclick="submitCheckout()"
+                    class="w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-sm text-white shadow-md transition-all"></button>
+            <button id="modalAddToCartBtn" type="button" onclick="addSingleToCartFromModal()"
+                    class="w-full flex items-center justify-center gap-2 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 font-semibold py-2.5 rounded-xl text-xs transition-colors">
+              <i class="fas fa-shopping-bag"></i> Solo agregar al carrito y seguir viendo
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Email Confirmation View (for Efectivo -> Correo + Seguimiento WSP) -->
+        <div id="emailSentView" class="hidden text-center py-4 space-y-4">
+          <div class="w-14 h-14 rounded-full bg-dalia-100 text-dalia-700 mx-auto flex items-center justify-center text-2xl">
+            <i class="fas fa-envelope-circle-check"></i>
+          </div>
+          <div>
+            <h4 class="font-serif text-2xl font-bold text-ink">¡Pedido preparado para correo!</h4>
+            <p class="text-sm text-ink-muted mt-1">
+              Se abrió tu aplicación de correo con el detalle completo del pedido en efectivo.
+              Ahora activa tu <strong class="text-ink">seguimiento por WhatsApp</strong> para recibir la foto de tu arreglo y confirmación de entrega.
+            </p>
+          </div>
+          <div class="space-y-2.5 pt-1">
+            <button type="button" onclick="sendTrackingAfterEmail()"
+                    class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5c] text-white font-semibold py-3.5 rounded-xl text-sm shadow-md transition-all">
+              <i class="fab fa-whatsapp text-lg"></i> Activar seguimiento por WhatsApp
+            </button>
+            <button type="button" onclick="copyLastOrderSummary()"
+                    class="w-full flex items-center justify-center gap-2 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 font-semibold py-2.5 rounded-xl text-xs transition-colors">
+              <i class="fas fa-copy"></i> Copiar resumen del pedido
+            </button>
+            <button type="button" onclick="closeCheckoutModal()"
+                    class="w-full text-xs text-ink-muted hover:text-ink py-1">
+              Volver al catálogo
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dalia-900/55 backdrop-blur-sm" onclick="closeCart()"></div>
+    <div id="cartDrawerPanel" class="drawer-panel absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl flex flex-col translate-x-full">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-dalia-100">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ink">Tu pedido</h2>
+          <p class="text-xs text-dalia-700 font-medium">Yape · Pago contra entrega</p>
+        </div>
+        <button onclick="closeCart()" class="p-2 text-ink-muted hover:text-ink">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+      <div id="cartEmpty" class="hidden flex-1 flex flex-col items-center justify-center text-center px-6">
+        <i class="fas fa-shopping-bag text-dalia-200 text-5xl mb-3"></i>
+        <p class="font-serif text-xl font-semibold text-ink">Tu pedido está vacío</p>
+        <p class="text-xs text-ink-muted mt-1">Agrega arreglos desde el catálogo para continuar.</p>
+        <button onclick="closeCart()" class="mt-4 text-xs font-semibold text-dalia-700 hover:underline">
+          Explorar catálogo →
+        </button>
+      </div>
+
+      <div id="cartFooter" class="hidden border-t border-dalia-100 p-5 bg-dalia-50/60 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Total</span>
+          <span id="cartTotal" class="font-serif text-2xl font-bold text-ink">S/ 0.00</span>
+        </div>
+        <button onclick="proceedCartToCheckout()"
+                class="w-full flex items-center justify-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white font-semibold py-3.5 rounded-xl text-sm shadow-md transition-colors">
+          Elegir pago y confirmar <i class="fas fa-arrow-right text-xs"></i>
+        </button>
+        <button onclick="clearCart()" class="w-full text-xs text-ink-muted hover:text-red-600 py-1 transition-colors">
+          <i class="fas fa-trash-alt mr-1"></i> Vaciar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FICHA DE PRODUCTO (#producto-ID) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dalia-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeProductModal()">
+      <div id="productModalPanel" class="modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92dvh] overflow-y-auto opacity-0 scale-95" onclick="event.stopPropagation()">
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm px-4 sm:px-6 py-3 border-b border-dalia-100 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="assets/logo.jpg" alt="Dalia Florería" class="h-7 w-auto object-contain rounded" />
+            <span class="text-xs font-semibold text-dalia-700 truncate">Ficha del arreglo</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="shareActiveDetailProduct()"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-dalia-700 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 px-3 py-1.5 rounded-full transition-colors">
+              <i class="fas fa-share-nodes text-[11px]"></i> Compartir
+            </button>
+            <button type="button" onclick="closeProductModal()" class="p-2 text-ink-muted hover:text-ink rounded-lg">
+              <i class="fas fa-times text-base"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="productModalBody" class="p-4 sm:p-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QR YAPE -->
+  <div id="yapeQrModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dalia-900/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeYapeQrModal()">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden" onclick="event.stopPropagation()">
+        <div class="bg-yape px-4 py-3 flex items-center justify-between text-white">
+          <span class="font-semibold text-sm flex items-center gap-2"><i class="fas fa-qrcode"></i> Paga con Yape</span>
+          <button type="button" onclick="closeYapeQrModal()" class="text-white/80 hover:text-white"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="p-4 text-center space-y-3">
+          <img src="assets/yape-qr.jpg" alt="QR Yape - Jaime Jose Castro Sandoval"
+               class="w-full rounded-xl shadow-sm border border-yape/15" />
+          <div class="text-xs text-ink-muted">
+            <p class="font-bold text-ink text-sm">Jaime Jose Castro Sandoval</p>
+            <p class="mt-0.5">Número: <strong class="text-yape" data-yape-number>942 093 892</strong></p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyYapeNumber()"
+                    class="flex-1 bg-yape-light hover:bg-yape/20 text-yape font-semibold text-xs py-2.5 rounded-xl transition-colors">
+              <i class="fas fa-copy mr-1"></i>Copiar número
+            </button>
+            <button type="button" onclick="closeYapeQrModal()"
+                    class="flex-1 bg-dalia-600 hover:bg-dalia-700 text-white font-semibold text-xs py-2.5 rounded-xl transition-colors">
+              Listo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-dalia-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+      <i id="toastIcon" class="fas fa-check-circle text-[#25D366]"></i>
+      <span id="toastMsg">Listo</span>
+    </div>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script>
+    const DEFAULT_STORE_CONFIG = {
+      name: 'Dalia Florería',
+      siteUrl: 'https://www.daliafloreria.com',
+      whatsappNumber: '51942093892',
+      whatsappDisplay: '+51 942 093 892',
+      yapeNumber: '942 093 892',
+      yapeHolder: 'Jaime Jose Castro Sandoval',
+      yapeQrImage: 'assets/yape-qr.jpg',
+      email: 'pedidos@daliafloreria.com',
+      heroBadge: 'Atención 24/7 · Entrega rápida en velatorios y domicilios en Lima',
+      heroTitle: 'Arreglos Fúnebres con Entrega Garantizada',
+      heroSubtitle: 'Elige tu arreglo directamente del catálogo, selecciona cómo prefieres pagar y recibe seguimiento en tiempo real por WhatsApp con foto antes del envío.',
+      heroBannerImage: 'assets/hero-banner.jpg',
+    };
+
+    function loadEffectiveConfig() {
+      let preview = null;
+      try { preview = JSON.parse(localStorage.getItem('dalia_admin_config_preview') || 'null'); } catch {}
+      return Object.assign({}, DEFAULT_STORE_CONFIG, window.STORE_CONFIG || {}, preview || {});
+    }
+
+    function loadEffectiveProducts() {
+      try {
+        const preview = JSON.parse(localStorage.getItem('dalia_admin_products_preview') || 'null');
+        if (Array.isArray(preview) && preview.length) return preview;
+      } catch {}
+      return Array.isArray(window.CATALOG_PRODUCTS) ? window.CATALOG_PRODUCTS : [];
+    }
+
+    const STORE_CONFIG = loadEffectiveConfig();
+    const products = loadEffectiveProducts();
+    const CART_KEY = 'dalia-floreria-store-cart-v1';
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let preferredPayment = 'contraentrega'; // 'yape' | 'contraentrega' | 'efectivo'
+    let modalPayment = 'contraentrega';
+    let checkoutMode = 'single'; // 'single' | 'cart'
+    let activeProduct = null;
+    let lastOrderText = '';
+    let lastOrderTrackingMsg = '';
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        if (!Array.isArray(raw)) return [];
+        return raw.flatMap(item => {
+          const p = products.find(x => x.id === item.id);
+          if (!p || !Number.isInteger(item.qty) || item.qty < 1) return [];
+          return [{ ...p, ribbon: String(item.ribbon || '').slice(0, 140), qty: item.qty }];
+        });
+      } catch { return []; }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({ id, ribbon, qty }) => ({ id, ribbon, qty }))));
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateCategoryCounts() {
+      const counts = {
+        all: products.length,
+        lagrimas: products.filter(p => p.category === 'lagrimas').length,
+        pedestal: products.filter(p => p.category === 'pedestal').length,
+        coronas: products.filter(p => p.category === 'coronas').length,
+        corazones: products.filter(p => p.category === 'corazones').length,
+        mantos: products.filter(p => p.category === 'mantos').length,
+        azul: products.filter(p => p.isBlue).length,
+      };
+      Object.entries(counts).forEach(([key, val]) => {
+        const el = document.querySelector(`[data-count="${key}"]`);
+        if (el) el.textContent = val;
+      });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderProducts();
+    }
+
+    function syncSearch(val) {
+      currentSearch = val.trim();
+      const d = document.getElementById('searchInput');
+      const m = document.getElementById('searchInputMobile');
+      const clr = document.getElementById('clearSearchBtn');
+      if (d && d.value !== val) d.value = val;
+      if (m && m.value !== val) m.value = val;
+      if (clr) clr.classList.toggle('hidden', !currentSearch);
+      renderProducts();
+    }
+
+    function resetFilters() {
+      syncSearch('');
+      setFilter('all');
+    }
+
+    function selectDefaultPayment(method) {
+      preferredPayment = method === 'yape' ? 'yape' : 'contraentrega';
+      ['yape', 'contraentrega'].forEach(m => {
+        const el = document.getElementById(`heroPay-${m}`);
+        if (el) el.classList.toggle('active', m === preferredPayment);
+      });
+      const labels = {
+        yape: 'Pago con Yape seleccionado',
+        contraentrega: 'Pago contra entrega (WhatsApp) seleccionado',
+      };
+      showToast(labels[preferredPayment]);
+    }
+
+    function getCategoryDisplayName(p) {
+      const map = {
+        lagrimas: 'Lágrima de piso',
+        pedestal: 'Parante mediano',
+        coronas: p.categoryLabel || 'Corona / Trípode',
+        corazones: 'Corazón',
+        mantos: 'Manto',
+        cruces: 'Cruz fúnebre',
+        arreglos: 'Arreglo floral',
+      };
+      return map[p.category] || p.categoryLabel || 'Arreglo';
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const noRes = document.getElementById('noResults');
+      const countEl = document.getElementById('resultsCount');
+      const sort = document.getElementById('sortSelect')?.value || 'default';
+      const q = currentSearch.toLowerCase();
+
+      let list = products.filter(p => {
+        const matchCat =
+          currentFilter === 'all' ? true :
+          currentFilter === 'azul' ? Boolean(p.isBlue) :
+          p.category === currentFilter;
+
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q) ||
+          (p.flowers || []).some(f => f.toLowerCase().includes(q)) ||
+          (p.categoryLabel || '').toLowerCase().includes(q);
+
+        return matchCat && matchQ;
+      });
+
+      if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        noRes.classList.remove('hidden');
+        countEl.textContent = '0 arreglos encontrados';
+        return;
+      }
+
+      noRes.classList.add('hidden');
+      grid.classList.remove('hidden');
+      countEl.textContent = `Mostrando ${list.length} arreglo${list.length !== 1 ? 's' : ''}`;
+
+      const frag = document.createDocumentFragment();
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'product-card bg-white rounded-2xl border border-dalia-200/80 overflow-hidden flex flex-col';
+
+        const catLabel = getCategoryDisplayName(p);
+        const blueChip = p.isBlue
+          ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>Azul
+             </span>`
+          : '';
+        const badgeChip = p.badge
+          ? `<span class="absolute top-2.5 left-2.5 z-10 bg-dalia-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">${escapeHtml(p.badge)}</span>`
+          : '';
+
+        card.innerHTML = `
+          <div onclick="openProductModal(${p.id})" class="relative aspect-[4/3] bg-white border-b border-dalia-100 flex items-center justify-center p-2.5 overflow-hidden cursor-pointer">
+            ${badgeChip}
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"
+                 loading="lazy"
+                 class="w-full h-full object-contain transition-transform duration-300 hover:scale-105" />
+          </div>
+
+          <div class="p-4 flex flex-col flex-1 gap-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center flex-wrap gap-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-dalia-50 text-dalia-700 border border-dalia-200/70">
+                  ${escapeHtml(catLabel)}
+                </span>
+                ${blueChip}
+              </div>
+              <button type="button" onclick="shareProduct(${p.id})"
+                      class="text-ink-muted hover:text-dalia-700 p-1 rounded-lg transition-colors"
+                      title="Compartir enlace del arreglo">
+                <i class="fas fa-share-nodes text-xs"></i>
+              </button>
+            </div>
+
+            <h3 onclick="openProductModal(${p.id})" class="font-serif text-lg font-bold text-ink leading-snug cursor-pointer hover:text-dalia-700 transition-colors">${escapeHtml(p.name)}</h3>
+            ${p.description ? `<p class="text-xs text-ink-muted leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
+
+            <div class="flex items-center gap-1.5 text-[11px] text-dalia-700 font-medium pt-0.5">
+              <i class="fas fa-pen-nib text-dalia-600"></i>
+              <span>Dedicatoria incluida</span>
+            </div>
+
+            <div class="mt-auto pt-3 border-t border-dalia-100 space-y-2.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-2xl font-bold text-ink">S/ ${Number(p.price).toFixed(2)}</span>
+                  <span class="text-[11px] text-ink-muted ml-1">PEN</span>
+                </div>
+                <span class="text-[10px] font-semibold text-dalia-700 bg-dalia-50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                  Yape / Contra entrega
+                </span>
+              </div>
+
+              <div class="flex gap-2">
+                <button type="button" onclick="openSingleCheckout(${p.id})"
+                        class="flex-1 inline-flex items-center justify-center gap-1.5 bg-dalia-600 hover:bg-dalia-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors shadow-sm">
+                  <i class="fas fa-bolt text-[11px]"></i> Pedir ahora
+                </button>
+                <button type="button" onclick="quickAddToCart(${p.id})"
+                        class="inline-flex items-center justify-center gap-1 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors"
+                        title="Agregar al pedido">
+                  <i class="fas fa-plus text-[10px]"></i>
+                  <i class="fas fa-shopping-bag text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        frag.appendChild(card);
+      });
+      grid.innerHTML = '';
+      grid.appendChild(frag);
+    }
+
+    function openSingleCheckout(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      checkoutMode = 'single';
+      activeProduct = p;
+      document.getElementById('checkoutTitle').textContent = 'Confirmar pedido';
+      document.getElementById('modalAddToCartBtn').classList.remove('hidden');
+
+      document.getElementById('checkoutSummary').innerHTML = `
+        <div class="flex items-center gap-3">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"
+               class="w-16 h-16 rounded-xl object-contain bg-white border border-dalia-200 p-1 flex-shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-semibold text-dalia-700 uppercase">${escapeHtml(getCategoryDisplayName(p))}</p>
+            <p class="font-serif text-lg font-bold text-ink leading-tight truncate">${escapeHtml(p.name)}</p>
+            <p class="font-bold text-dalia-700 text-sm mt-0.5">S/ ${Number(p.price).toFixed(2)} PEN</p>
+          </div>
+        </div>
+      `;
+      openCheckoutModal();
+    }
+
+    function proceedCartToCheckout() {
+      if (cart.length === 0) return;
+      closeCart();
+      checkoutMode = 'cart';
+      activeProduct = null;
+      document.getElementById('checkoutTitle').textContent = `Confirmar pedido (${cart.reduce((s, i) => s + i.qty, 0)})`;
+      document.getElementById('modalAddToCartBtn').classList.add('hidden');
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const rows = cart.map(i => `
+        <div class="flex justify-between text-xs py-1 border-b border-dalia-200/60 last:border-0">
+          <span class="text-ink font-medium truncate pr-2">${i.qty}× ${escapeHtml(i.name)}</span>
+          <span class="font-semibold text-ink flex-shrink-0">S/ ${(i.price * i.qty).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('checkoutSummary').innerHTML = `
+        <div class="max-h-28 overflow-y-auto mb-2">${rows}</div>
+        <div class="flex items-center justify-between pt-1.5 border-t border-dalia-200">
+          <span class="text-xs font-bold uppercase text-ink-muted">Total a pagar</span>
+          <span class="font-serif text-xl font-bold text-dalia-800">S/ ${total.toFixed(2)} PEN</span>
+        </div>
+      `;
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('emailSentView').classList.add('hidden');
+      setModalPayment(preferredPayment);
+      setMinDatetime('orderDatetime');
+
+      const modal = document.getElementById('checkoutModal');
+      const panel = document.getElementById('checkoutPanel');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        panel.classList.remove('opacity-0', 'scale-95');
+        panel.classList.add('opacity-100', 'scale-100');
+      }, 10);
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      const panel = document.getElementById('checkoutPanel');
+      panel.classList.add('opacity-0', 'scale-95');
+      panel.classList.remove('opacity-100', 'scale-100');
+      setTimeout(() => modal.classList.add('hidden'), 220);
+    }
+
+    function setModalPayment(method) {
+      modalPayment = method === 'yape' ? 'yape' : 'contraentrega';
+      ['yape', 'contraentrega'].forEach(m => {
+        const btn = document.getElementById(`modalPay-${m}`);
+        if (!btn) return;
+        btn.classList.remove('selected-yape', 'selected-contraentrega');
+        if (m === modalPayment) btn.classList.add(`selected-${m}`);
+      });
+
+      const subBox = document.getElementById('contraEntregaSubBox');
+      const infoBox = document.getElementById('paymentInfoBox');
+      const submitBtn = document.getElementById('checkoutSubmitBtn');
+
+      if (modalPayment === 'yape') {
+        if (subBox) subBox.classList.add('hidden');
+        infoBox.className = 'mt-2.5 rounded-xl p-3 text-xs leading-relaxed bg-yape-light border border-yape/25 text-ink';
+        infoBox.innerHTML = `
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="openYapeQrModal()" class="flex-shrink-0 group relative" title="Ampliar QR Yape">
+              <img src="${STORE_CONFIG.yapeQrImage}" alt="QR Yape"
+                   class="w-20 h-20 object-cover rounded-xl border-2 border-yape/30 shadow-sm group-hover:scale-105 transition-transform" />
+              <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded">
+                <i class="fas fa-expand-alt"></i>
+              </span>
+            </button>
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-yape text-sm">Yapea escaneando el QR</p>
+              <p class="text-ink font-semibold text-[11px] truncate">${STORE_CONFIG.yapeHolder}</p>
+              <p class="text-ink-muted text-[11px]">N° ${STORE_CONFIG.yapeNumber}</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" onclick="openYapeQrModal()"
+                        class="px-2.5 py-1 rounded-lg bg-yape hover:bg-yape-dark text-white font-semibold text-[11px]">
+                  <i class="fas fa-qrcode mr-1"></i>Ampliar QR
+                </button>
+                <button type="button" onclick="copyYapeNumber()"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-yape/30 text-yape font-semibold text-[11px] hover:bg-yape/10">
+                  <i class="fas fa-copy mr-1"></i>Copiar N°
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="mt-2 text-[11px] text-ink-muted">
+            Al confirmar se abrirá WhatsApp con tu pedido listo para adjuntar tu captura de Yape y activar seguimiento.
+          </p>
+        `;
+        submitBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-sm text-white shadow-md transition-all bg-yape hover:bg-yape-dark';
+        submitBtn.innerHTML = `<i class="fab fa-whatsapp text-base"></i> Confirmar pago con Yape por WhatsApp`;
+      } else {
+        if (subBox) subBox.classList.remove('hidden');
+        infoBox.className = 'mt-2.5 rounded-xl p-3 text-xs leading-relaxed bg-green-50 border border-green-200 text-ink';
+        infoBox.innerHTML = `
+          <p class="font-bold text-green-800"><i class="fas fa-shield-check mr-1"></i>Pago contra entrega · Sin adelantos</p>
+          <p class="text-ink-muted text-[11px] mt-0.5">
+            Tu pedido va directo a nuestro WhatsApp. Pagas al recibir por Yape o en efectivo (<strong>efectivo disponible solo para entregas en velatorios</strong>).
+          </p>
+        `;
+        submitBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-sm text-white shadow-md transition-all bg-[#25D366] hover:bg-[#1ebe5c]';
+        submitBtn.innerHTML = `<i class="fab fa-whatsapp text-lg"></i> Pedir Contra Entrega por WhatsApp`;
+      }
+    }
+
+    function getOrderItems() {
+      if (checkoutMode === 'single' && activeProduct) {
+        return [{ ...activeProduct, qty: 1 }];
+      }
+      return cart;
+    }
+
+    function formatDate(val) {
+      if (!val) return 'A coordinar';
+      try {
+        return new Date(val).toLocaleString('es-PE', { dateStyle: 'long', timeStyle: 'short' });
+      } catch { return val; }
+    }
+
+    function saveLastOrderMeta(summaryName) {
+      try {
+        localStorage.setItem('dalia-last-order', JSON.stringify({ summaryName }));
+      } catch {}
+    }
+
+    function getLastOrderMeta() {
+      try {
+        return JSON.parse(localStorage.getItem('dalia-last-order') || 'null');
+      } catch { return null; }
+    }
+
+    function buildProductUrl(productId) {
+      const base = STORE_CONFIG.siteUrl.replace(/\/+$/, '');
+      return `${base}/#producto-${productId}`;
+    }
+
+    function buildPhotoPreviewUrl(items) {
+      return [...new Set(items.map(i => i.id))].map(id => buildProductUrl(id)).join('\n');
+    }
+
+    let detailProductId = null;
+
+    function openProductModal(productId, updateHash = true) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      detailProductId = p.id;
+      const catLabel = getCategoryDisplayName(p);
+      const blueChip = p.isBlue
+        ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+             <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>Azul
+           </span>`
+        : '';
+      const flowersHtml = (p.flowers && p.flowers.length)
+        ? `<div class="flex flex-wrap gap-1.5 pt-1">${p.flowers.map(f => `<span class="text-[11px] bg-dalia-50 border border-dalia-200/80 text-dalia-800 px-2.5 py-0.5 rounded-full">${escapeHtml(f)}</span>`).join('')}</div>`
+        : '';
+
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-5 items-start">
+          <div class="aspect-square bg-white rounded-xl border border-dalia-100 flex items-center justify-center p-3">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain" />
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dalia-50 text-dalia-700 border border-dalia-200">${escapeHtml(catLabel)}</span>
+              ${blueChip}
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight">${escapeHtml(p.name)}</h2>
+            ${p.description ? `<p class="text-sm text-ink-muted leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
+            ${flowersHtml}
+            <div class="flex items-center gap-2 text-xs text-dalia-700 font-medium bg-dalia-50/80 border border-dalia-200/70 rounded-xl px-3 py-2">
+              <i class="fas fa-pen-nib text-dalia-600"></i>
+              <span>Dedicatoria incluida sin costo adicional</span>
+            </div>
+            <div class="pt-2 border-t border-dalia-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <div>
+                  <span class="font-serif text-3xl font-bold text-ink">S/ ${Number(p.price).toFixed(2)}</span>
+                  <span class="text-xs text-ink-muted ml-1">PEN</span>
+                </div>
+                <span class="text-[11px] font-semibold text-dalia-700 bg-dalia-50 px-2.5 py-1 rounded-full">Yape · Contra entrega</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button type="button" onclick="closeProductModal(false); openSingleCheckout(${p.id})"
+                        class="flex-1 inline-flex items-center justify-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors shadow-md">
+                  <i class="fas fa-bolt text-xs"></i> Pedir ahora
+                </button>
+                <button type="button" onclick="quickAddToCart(${p.id})"
+                        class="inline-flex items-center justify-center gap-2 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
+                  <i class="fas fa-shopping-bag text-xs"></i> Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('productModal');
+      const panel = document.getElementById('productModalPanel');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        panel.classList.remove('opacity-0', 'scale-95');
+        panel.classList.add('opacity-100', 'scale-100');
+      }, 10);
+
+      if (updateHash && location.hash !== `#producto-${p.id}`) {
+        history.pushState(null, '', `#producto-${p.id}`);
+      }
+    }
+
+    function closeProductModal(clearHash = true) {
+      const modal = document.getElementById('productModal');
+      const panel = document.getElementById('productModalPanel');
+      panel.classList.add('opacity-0', 'scale-95');
+      panel.classList.remove('opacity-100', 'scale-100');
+      setTimeout(() => modal.classList.add('hidden'), 200);
+      if (clearHash && location.hash.startsWith('#producto-')) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    }
+
+    async function shareProduct(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const url = buildProductUrl(p.id);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${p.name} - ${STORE_CONFIG.name}`, text: `${p.name} (S/ ${Number(p.price).toFixed(2)})`, url });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Enlace del arreglo copiado');
+      } catch {
+        showToast(url);
+      }
+    }
+
+    function shareActiveDetailProduct() {
+      if (detailProductId) shareProduct(detailProductId);
+    }
+
+    function checkProductHash() {
+      const match = location.hash.match(/^#producto-(\d+)$/i);
+      if (match) {
+        openProductModal(Number(match[1]), false);
+      }
+    }
+
+    const EMOJI = {
+      flower: String.fromCodePoint(0x1F338),   // 🌸
+      bouquet: String.fromCodePoint(0x1F490),  // 💐
+      camera: String.fromCodePoint(0x1F4F7),   // 📷
+      money: String.fromCodePoint(0x1F4B0),    // 💰
+      card: String.fromCodePoint(0x1F4B3),     // 💳
+      ribbon: String.fromCodePoint(0x1F4DD),   // 📝
+      pin: String.fromCodePoint(0x1F4CD),      // 📍
+      user: String.fromCodePoint(0x1F464),     // 👤
+      check: String.fromCodePoint(0x2705),     // ✅
+      pray: String.fromCodePoint(0x1F64F),     // 🙏
+      whiteFlower: String.fromCodePoint(0x1F4AE), // 💮
+    };
+
+    function buildOrderSummary(items, method, details) {
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const contraSub = document.querySelector('input[name="contraSub"]:checked')?.value || 'yape_entrega';
+      const methodLabel =
+        method === 'yape' ? `Yape (${STORE_CONFIG.yapeNumber} - ${STORE_CONFIG.yapeHolder})` :
+        contraSub === 'efectivo_velatorio'
+          ? 'Pago contra entrega - Efectivo (Solo velatorios)'
+          : 'Pago contra entrega - Yape al recibir';
+
+      let text = `${EMOJI.flower} *NUEVO PEDIDO - ${STORE_CONFIG.name.toUpperCase()}*\n`;
+      text += `----------------------------\n\n`;
+
+      text += `${EMOJI.bouquet} *ARREGLO${items.length > 1 ? 'S' : ''}:*\n`;
+      items.forEach((item, idx) => {
+        text += `${idx + 1}. *${item.name}* _(${getCategoryDisplayName(item)})_\n`;
+        text += `   - Cantidad: ${item.qty} x S/ ${Number(item.price).toFixed(2)} = *S/ ${(item.price * item.qty).toFixed(2)}*\n`;
+        if (item.ribbon) text += `   - Dedicatoria: _"${item.ribbon}"_\n`;
+      });
+      text += `\n${EMOJI.camera} *Ver arreglo:*\n${buildPhotoPreviewUrl(items)}\n`;
+
+      text += `\n${EMOJI.money} *TOTAL A PAGAR:* S/ ${total.toFixed(2)} PEN\n`;
+      text += `${EMOJI.card} *METODO DE PAGO:* ${methodLabel}\n\n`;
+
+      text += `${EMOJI.whiteFlower} *NOMBRE DE LA PERSONA FALLECIDA:*\n`;
+      text += `${details.deceased || 'Por confirmar'}\n\n`;
+
+      text += `${EMOJI.ribbon} *DEDICATORIA:*\n`;
+      text += `${details.ribbon ? `"${details.ribbon}"` : 'Sin dedicatoria / A coordinar'}\n\n`;
+
+      text += `${EMOJI.pin} *DATOS DE ENTREGA:*\n`;
+      text += `- Direccion / Velatorio: ${details.address || 'A coordinar por WhatsApp'}\n`;
+      text += `- Fecha y hora: ${formatDate(details.datetime)}\n\n`;
+
+      text += `${EMOJI.user} *CLIENTE:*\n`;
+      text += `- Nombre: ${details.name || 'No indicado'}\n`;
+      text += `- WhatsApp seguimiento: ${details.phone || 'Este mismo numero'}\n`;
+      text += `----------------------------`;
+      return text;
+    }
+
+    function openWhatsAppMessage(message) {
+      const waUrl = `https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsappNumber}&text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function submitCheckout() {
+      const items = getOrderItems();
+      if (!items.length) return;
+
+      const details = {
+        name: document.getElementById('orderName').value.trim(),
+        phone: document.getElementById('orderPhone').value.trim(),
+        deceased: document.getElementById('orderDeceased').value.trim(),
+        ribbon: document.getElementById('orderRibbon').value.trim(),
+        address: document.getElementById('orderAddress').value.trim(),
+        datetime: document.getElementById('orderDatetime').value,
+      };
+
+      const firstItemName = items.length === 1 ? items[0].name : `${items[0].name} (+${items.length - 1} mas)`;
+      saveLastOrderMeta(firstItemName);
+
+      const summary = buildOrderSummary(items, modalPayment, details);
+      lastOrderText = summary;
+
+      if (modalPayment === 'yape') {
+        const closing = `\n\n*Listo para confirmar:* En un momento adjunto la captura de mi Yape. Por favor confirmenme la recepcion y envienme la foto del arreglo antes del despacho. Muchas gracias.`;
+        closeCheckoutModal();
+        openWhatsAppMessage(summary + closing);
+      } else if (modalPayment === 'contraentrega') {
+        const closing = `\n\n*Confirmacion contra entrega:* Por favor confirmenme disponibilidad y horario de entrega. Quedo atento(a) a la foto del arreglo antes del envio. Muchas gracias.`;
+        closeCheckoutModal();
+        openWhatsAppMessage(summary + closing);
+      } else {
+        // Efectivo -> Correo + Seguimiento al cliente por WhatsApp
+        const subject = `Pedido en Efectivo - ${STORE_CONFIG.name}${details.name ? ' - ' + details.name : ''}`;
+        const plainBody = summary.replace(/\*/g, '').replace(/_/g, '') + `\n\nSolicito confirmacion y seguimiento de mi pedido por WhatsApp.`;
+        const mailtoUrl = `mailto:${STORE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+
+        lastOrderTrackingMsg = `Hola *${STORE_CONFIG.name}*, acabo de enviar mi pedido en efectivo al correo (${STORE_CONFIG.email}) y deseo activar el *seguimiento por WhatsApp*:\n\n${summary}\n\nQuedo atento(a) a la foto del arreglo antes de salir. Gracias.`;
+
+        window.location.href = mailtoUrl;
+        document.getElementById('checkoutFormView').classList.add('hidden');
+        document.getElementById('emailSentView').classList.remove('hidden');
+      }
+    }
+
+    function sendTrackingAfterEmail() {
+      openWhatsAppMessage(lastOrderTrackingMsg);
+    }
+
+    function openYapeQrModal() {
+      document.getElementById('yapeQrModal').classList.remove('hidden');
+    }
+
+    function closeYapeQrModal() {
+      document.getElementById('yapeQrModal').classList.add('hidden');
+    }
+
+    function openTrackingWhatsApp() {
+      const last = getLastOrderMeta();
+      const msg = last && last.summaryName
+        ? `Hola *${STORE_CONFIG.name}*, quiero consultar el seguimiento de mi pedido (${last.summaryName}). Me podrian confirmar el estado de la entrega?`
+        : `Hola *${STORE_CONFIG.name}*, quiero consultar disponibilidad o hacer seguimiento a un pedido.`;
+      openWhatsAppMessage(msg);
+    }
+
+    async function copyYapeNumber() {
+      const clean = STORE_CONFIG.yapeNumber.replace(/\s+/g, '');
+      try {
+        await navigator.clipboard.writeText(clean);
+        showToast(`Número Yape ${STORE_CONFIG.yapeNumber} copiado`);
+      } catch {
+        showToast(`Yape: ${STORE_CONFIG.yapeNumber}`);
+      }
+    }
+
+    async function copyLastOrderSummary() {
+      try {
+        await navigator.clipboard.writeText(lastOrderText);
+        showToast('Resumen del pedido copiado');
+      } catch {
+        showToast('No se pudo copiar automáticamente');
+      }
+    }
+
+    function quickAddToCart(productId, ribbon = '') {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const existing = cart.find(i => i.id === p.id && i.ribbon === ribbon);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, ribbon, qty: 1 });
+      updateCartUI();
+      showToast(`"${p.name}" agregado al pedido`);
+    }
+
+    function addSingleToCartFromModal() {
+      if (!activeProduct) return;
+      const ribbon = document.getElementById('orderRibbon').value.trim();
+      quickAddToCart(activeProduct.id, ribbon);
+      closeCheckoutModal();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+      renderCartItems();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+      renderCartItems();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      renderCartItems();
+    }
+
+    function updateCartUI() {
+      saveCart();
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const badge = document.getElementById('cartBadge');
+      const totalEl = document.getElementById('cartTotal');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+      if (totalEl) totalEl.textContent = `S/ ${total.toFixed(2)}`;
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cartItems');
+      const empty = document.getElementById('cartEmpty');
+      const footer = document.getElementById('cartFooter');
+
+      if (!cart.length) {
+        container.classList.add('hidden');
+        footer.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      container.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 items-start bg-dalia-50/70 border border-dalia-200/70 rounded-xl p-3">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}"
+               class="w-14 h-14 rounded-lg object-contain bg-white border border-dalia-100 p-1 flex-shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="font-serif text-base font-bold text-ink leading-tight truncate">${escapeHtml(item.name)}</p>
+            <p class="text-[11px] text-ink-muted">${escapeHtml(getCategoryDisplayName(item))}</p>
+            ${item.ribbon ? `<p class="text-[10px] text-dalia-700 italic truncate mt-0.5">"${escapeHtml(item.ribbon)}"</p>` : ''}
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center gap-2">
+                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white border border-dalia-200 text-ink text-xs hover:bg-dalia-100">−</button>
+                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white border border-dalia-200 text-ink text-xs hover:bg-dalia-100">+</button>
+              </div>
+              <span class="font-semibold text-sm text-ink">S/ ${(item.price * item.qty).toFixed(2)}</span>
+            </div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-ink-muted hover:text-red-600 p-1">
+            <i class="fas fa-times text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      renderCartItems();
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const panel = document.getElementById('cartDrawerPanel');
+      overlay.classList.remove('hidden');
+      setTimeout(() => panel.classList.remove('translate-x-full'), 10);
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const panel = document.getElementById('cartDrawerPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 280);
+    }
+
+    function setMinDatetime(id) {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      input.min = now.toISOString().slice(0, 16);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function applyStoreConfigToUI() {
+      document.querySelectorAll('[data-yape-number]').forEach(el => {
+        el.textContent = STORE_CONFIG.yapeNumber;
+      });
+      const badgeEl = document.getElementById('heroBadgeText');
+      const titleEl = document.getElementById('heroTitleText');
+      const subEl = document.getElementById('heroSubtitleText');
+      const heroEl = document.getElementById('heroSection');
+      if (badgeEl && STORE_CONFIG.heroBadge) badgeEl.textContent = STORE_CONFIG.heroBadge;
+      if (titleEl && STORE_CONFIG.heroTitle) titleEl.textContent = STORE_CONFIG.heroTitle;
+      if (subEl && STORE_CONFIG.heroSubtitle) subEl.textContent = STORE_CONFIG.heroSubtitle;
+      if (heroEl && STORE_CONFIG.heroBannerImage) {
+        heroEl.style.backgroundImage = `linear-gradient(105deg, rgba(6, 54, 33, 0.84) 0%, rgba(8, 77, 47, 0.62) 48%, rgba(6, 54, 33, 0.72) 100%), url('${STORE_CONFIG.heroBannerImage}')`;
+      }
+      const qrModalImg = document.querySelector('#yapeQrModal img');
+      if (qrModalImg && STORE_CONFIG.yapeQrImage) qrModalImg.src = STORE_CONFIG.yapeQrImage;
+      const qrHolderEl = document.querySelector('#yapeQrModal p.font-bold');
+      if (qrHolderEl && STORE_CONFIG.yapeHolder) qrHolderEl.textContent = STORE_CONFIG.yapeHolder;
+      const footerWsp = document.getElementById('footerWspLink');
+      if (footerWsp) {
+        footerWsp.href = `https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsappNumber}`;
+        footerWsp.innerHTML = `<i class="fab fa-whatsapp text-[#25D366] text-base"></i> ${escapeHtml(STORE_CONFIG.whatsappDisplay)}`;
+      }
+      const footerMail = document.getElementById('footerMailLink');
+      if (footerMail) {
+        footerMail.href = `mailto:${STORE_CONFIG.email}`;
+        footerMail.innerHTML = `<i class="fas fa-envelope text-dalia-600"></i> ${escapeHtml(STORE_CONFIG.email)}`;
+      }
+    }
+
+    (function initPageLoader() {
+      const loader = document.getElementById('pageLoader');
+      const flower = document.getElementById('loaderFlowerReal');
+      const ring = document.getElementById('loaderRingFill');
+      const brand = document.getElementById('loaderBrand');
+      if (!loader || !flower || !ring) return;
+
+      const circumference = 440;
+      let progress = 0;
+      let pageReady = false;
+      let finished = false;
+      const startTime = performance.now();
+      const minDuration = 1150;
+
+      function applyProgress(p) {
+        const clamped = Math.max(0, Math.min(100, p));
+        const radius = (clamped / 100) * 74;
+        const scale = 0.84 + (clamped / 100) * 0.16;
+        const angle = -20 + (clamped / 100) * 20;
+        flower.style.clipPath = `circle(${radius.toFixed(1)}% at 50% 50%)`;
+        flower.style.transform = `scale(${scale.toFixed(3)}) rotate(${angle.toFixed(1)}deg)`;
+        ring.style.strokeDashoffset = (circumference * (1 - clamped / 100)).toFixed(1);
+        if (clamped >= 35 && brand) brand.classList.add('visible');
+      }
+
+      function finishLoader() {
+        if (finished) return;
+        finished = true;
+        applyProgress(100);
+        setTimeout(() => loader.classList.add('loader-done'), 220);
+      }
+
+      function tick(now) {
+        if (finished) return;
+        const elapsed = now - startTime;
+        const target = pageReady ? 100 : Math.min(88, (elapsed / minDuration) * 88);
+        progress += (target - progress) * 0.16;
+        if (pageReady && elapsed >= minDuration && progress > 97) {
+          finishLoader();
+          return;
+        }
+        applyProgress(progress);
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+      window.addEventListener('load', () => { pageReady = true; });
+      setTimeout(() => { pageReady = true; finishLoader(); }, 2800);
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyStoreConfigToUI();
+      updateCategoryCounts();
+      renderProducts();
+      updateCartUI();
+      checkProductHash();
+      window.addEventListener('hashchange', checkProductHash);
+    });
+  </script>
+</body>
+</html>
