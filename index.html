@@ -50,6 +50,9 @@
   <style>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    @media (min-width: 1024px) {
+      html { font-size: 13.5px; }
+    }
     body {
       background-color: #F6FBF8;
       color: #132A1F;
@@ -367,7 +370,7 @@
   </section>
 
   <!-- CATÁLOGO DE PRODUCTOS -->
-  <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+  <main id="catalogo" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-6 py-5 sm:py-7">
 
     <!-- Mobile Search -->
     <div class="md:hidden mb-4">
@@ -446,7 +449,7 @@
     </div>
 
     <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5"></div>
 
     <!-- Empty Results -->
     <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-dalia-200">
@@ -935,57 +938,57 @@
           : '';
 
         card.innerHTML = `
-          <div onclick="openProductModal(${p.id})" class="relative aspect-[4/3] bg-white border-b border-dalia-100 flex items-center justify-center p-2.5 overflow-hidden cursor-pointer">
+          <div onclick="openProductModal(${p.id})" class="relative aspect-[4/3] sm:aspect-[5/4] bg-white border-b border-dalia-100 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden cursor-pointer">
             ${badgeChip}
             <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"
                  loading="lazy"
                  class="w-full h-full object-contain transition-transform duration-300 hover:scale-105" />
           </div>
 
-          <div class="p-4 flex flex-col flex-1 gap-2">
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center flex-wrap gap-1.5">
-                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-dalia-50 text-dalia-700 border border-dalia-200/70">
+          <div class="p-2.5 sm:p-3 flex flex-col flex-1 gap-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center flex-wrap gap-1 min-w-0">
+                <span class="text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-dalia-50 text-dalia-700 border border-dalia-200/70 truncate">
                   ${escapeHtml(catLabel)}
                 </span>
                 ${blueChip}
               </div>
               <button type="button" onclick="shareProduct(${p.id})"
-                      class="text-ink-muted hover:text-dalia-700 p-1 rounded-lg transition-colors"
+                      class="text-ink-muted hover:text-dalia-700 p-0.5 rounded transition-colors flex-shrink-0"
                       title="Compartir enlace del arreglo">
-                <i class="fas fa-share-nodes text-xs"></i>
+                <i class="fas fa-share-nodes text-[11px]"></i>
               </button>
             </div>
 
-            <h3 onclick="openProductModal(${p.id})" class="font-serif text-lg font-bold text-ink leading-snug cursor-pointer hover:text-dalia-700 transition-colors">${escapeHtml(p.name)}</h3>
-            ${p.description ? `<p class="text-xs text-ink-muted leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
+            <h3 onclick="openProductModal(${p.id})" class="font-serif text-[15px] sm:text-base font-bold text-ink leading-tight cursor-pointer hover:text-dalia-700 transition-colors">${escapeHtml(p.name)}</h3>
+            ${p.description ? `<p class="text-[11px] text-ink-muted leading-snug">${escapeHtml(p.description)}</p>` : ''}
 
-            <div class="flex items-center gap-1.5 text-[11px] text-dalia-700 font-medium pt-0.5">
-              <i class="fas fa-pen-nib text-dalia-600"></i>
+            <div class="flex items-center gap-1 text-[10px] text-dalia-700 font-medium">
+              <i class="fas fa-pen-nib text-dalia-600 text-[9px]"></i>
               <span>Dedicatoria incluida</span>
             </div>
 
-            <div class="mt-auto pt-3 border-t border-dalia-100 space-y-2.5">
-              <div class="flex items-baseline justify-between gap-2">
+            <div class="mt-auto pt-2 border-t border-dalia-100 space-y-2">
+              <div class="flex items-baseline justify-between gap-1 flex-wrap">
                 <div>
-                  <span class="font-serif text-2xl font-bold text-ink">S/ ${Number(p.price).toFixed(2)}</span>
-                  <span class="text-[11px] text-ink-muted ml-1">PEN</span>
+                  <span class="font-serif text-lg sm:text-xl font-bold text-ink">S/ ${Number(p.price).toFixed(2)}</span>
+                  <span class="text-[10px] text-ink-muted ml-0.5">PEN</span>
                 </div>
-                <span class="text-[10px] font-semibold text-dalia-700 bg-dalia-50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                <span class="hidden sm:inline-block text-[9px] font-semibold text-dalia-700 bg-dalia-50 px-1.5 py-0.5 rounded-full whitespace-nowrap">
                   Yape / Contra entrega
                 </span>
               </div>
 
-              <div class="flex gap-2">
+              <div class="flex gap-1.5">
                 <button type="button" onclick="openSingleCheckout(${p.id})"
-                        class="flex-1 inline-flex items-center justify-center gap-1.5 bg-dalia-600 hover:bg-dalia-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors shadow-sm">
-                  <i class="fas fa-bolt text-[11px]"></i> Pedir ahora
+                        class="flex-1 inline-flex items-center justify-center gap-1.5 bg-dalia-600 hover:bg-dalia-700 text-white text-[11px] sm:text-xs font-semibold py-2 px-2 rounded-lg transition-colors shadow-sm">
+                  <i class="fab fa-whatsapp text-sm"></i> <span>Pedir ahora</span>
                 </button>
                 <button type="button" onclick="quickAddToCart(${p.id})"
-                        class="inline-flex items-center justify-center gap-1 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors"
+                        class="inline-flex items-center justify-center gap-0.5 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-[11px] font-semibold py-2 px-2 rounded-lg transition-colors"
                         title="Agregar al pedido">
-                  <i class="fas fa-plus text-[10px]"></i>
-                  <i class="fas fa-shopping-bag text-xs"></i>
+                  <i class="fas fa-plus text-[9px]"></i>
+                  <i class="fas fa-shopping-bag text-[11px]"></i>
                 </button>
               </div>
             </div>
@@ -1208,7 +1211,7 @@
               <div class="flex flex-col sm:flex-row gap-2">
                 <button type="button" onclick="closeProductModal(false); openSingleCheckout(${p.id})"
                         class="flex-1 inline-flex items-center justify-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors shadow-md">
-                  <i class="fas fa-bolt text-xs"></i> Pedir ahora
+                  <i class="fab fa-whatsapp text-base"></i> Pedir ahora
                 </button>
                 <button type="button" onclick="quickAddToCart(${p.id})"
                         class="inline-flex items-center justify-center gap-2 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
