@@ -49,7 +49,11 @@
 
   <style>
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     @media (min-width: 1024px) {
       html { font-size: 12.5px; }
     }
@@ -57,6 +61,7 @@
       background-color: #F6FBF8;
       color: #132A1F;
       font-family: 'Inter', system-ui, sans-serif;
+      max-width: 100%;
       overflow-x: hidden;
     }
 
@@ -958,7 +963,7 @@
         const overlayClass = isBlue ? 'cat-banner-soft-bottom-blue' : 'cat-banner-soft-bottom';
 
         const bannerHtml = `
-          <div class="lg:col-span-4 ${isBannerRight ? 'lg:order-2' : 'lg:order-1'}">
+          <div class="min-w-0 lg:col-span-4 ${isBannerRight ? 'lg:order-2' : 'lg:order-1'}">
             <div onclick="openCategoryView('${sec.key}')" role="button" tabindex="0"
                  class="cat-zigzag-banner cursor-pointer aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px] rounded-2xl border border-dalia-200/80 shadow-sm text-white">
               <img src="${escapeHtml(sec.image)}" alt="${escapeHtml(sec.title)}"
@@ -1009,7 +1014,7 @@
         }).join('');
 
         const carouselHtml = `
-          <div class="lg:col-span-8 ${isBannerRight ? 'lg:order-1' : 'lg:order-2'} flex flex-col justify-center relative">
+          <div class="min-w-0 w-full lg:col-span-8 ${isBannerRight ? 'lg:order-1' : 'lg:order-2'} flex flex-col justify-center relative">
             <div class="text-center lg:hidden mb-2.5">
               <p class="text-[11px] font-medium text-ink-muted inline-flex items-center gap-1.5">
                 <i class="fas fa-arrows-left-right text-dalia-600 text-[10px]"></i>
@@ -1017,14 +1022,14 @@
               </p>
             </div>
 
-            <div class="relative">
+            <div class="relative w-full min-w-0">
               <button type="button" onclick="scrollCarousel('${trackId}', -1)"
                       class="hidden lg:flex absolute -left-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-dalia-50 border border-dalia-200 text-dalia-800 items-center justify-center shadow-md transition-all"
                       title="Anterior">
                 <i class="fas fa-chevron-left text-xs"></i>
               </button>
 
-              <div id="${trackId}" class="carousel-track flex overflow-x-auto pb-1 no-scrollbar">
+              <div id="${trackId}" class="carousel-track w-full flex overflow-x-auto pb-1 no-scrollbar">
                 ${cardsHtml}
               </div>
 
@@ -1038,7 +1043,7 @@
         `;
 
         const sectionBg = isBlue ? 'bg-blue-50/70 border-blue-200/70' : 'bg-[#EAF5EF]/75 border-dalia-200/70';
-        return `<div class="rounded-2xl sm:rounded-3xl border ${sectionBg} p-3.5 sm:p-5"><div class="grid lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">${bannerHtml}${carouselHtml}</div></div>`;
+        return `<div class="w-full min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl border ${sectionBg} p-3 sm:p-5"><div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">${bannerHtml}${carouselHtml}</div></div>`;
       }).join('');
     }
 
