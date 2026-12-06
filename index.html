@@ -342,8 +342,7 @@
   <section id="heroSection" class="hero-bg text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-9">
       <div class="grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-4">
+        <div class="lg:col-span-5 space-y-4">
           <h1 id="heroTitleText" class="font-serif text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
             Arreglos Fúnebres con Envíos a todo Lima y Callao
           </h1>
@@ -370,62 +369,58 @@
           </div>
         </div>
 
-        <!-- Métodos de pago -->
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-7">
           <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3.5">
               <span class="text-xs font-semibold uppercase tracking-wider text-dalia-100">
                 <i class="fas fa-wallet mr-1.5"></i>Elige tu método de pago
               </span>
               <span class="text-[11px] text-dalia-100/80">Dedicatoria incluida</span>
             </div>
 
-            <div class="grid sm:grid-cols-3 gap-2.5">
-              <!-- YAPE / PLIN -->
+            <div class="grid sm:grid-cols-3 gap-3">
               <div onclick="selectDefaultPayment('yape')" id="heroPay-yape" role="button" tabindex="0"
-                   class="hero-pay-pill cursor-pointer text-left rounded-xl p-3.5 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yape text-white text-xs font-bold shadow-sm">
+                   class="hero-pay-pill cursor-pointer text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yape text-white text-xs font-bold shadow-sm flex-shrink-0">
                     Y/P
                   </span>
                   <button type="button" onclick="event.stopPropagation(); openYapeQrModal()"
-                          class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-yape hover:bg-yape-dark text-white transition-colors">
-                    <i class="fas fa-qrcode mr-1"></i>QR
+                          class="whitespace-nowrap text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-yape hover:bg-yape-dark text-white transition-colors">
+                    <i class="fas fa-qrcode mr-1"></i>Ver QR
                   </button>
                 </div>
                 <div class="font-semibold text-sm">Yape / Plin</div>
-                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
-                  Escanea el QR o al <strong class="font-semibold" data-yape-number>942 093 892</strong> y envía tu captura por WSP.
+                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-relaxed">
+                  Al <strong class="font-semibold" data-yape-number>942 093 892</strong> o escaneando el QR.
                 </p>
               </div>
 
-              <!-- CONTRA ENTREGA WSP -->
               <button type="button" onclick="selectDefaultPayment('contraentrega')" id="heroPay-contraentrega"
-                      class="hero-pay-pill active text-left rounded-xl p-3.5 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#25D366] text-white text-sm shadow-sm">
+                      class="hero-pay-pill active text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#25D366] text-white text-sm shadow-sm flex-shrink-0">
                     <i class="fab fa-whatsapp"></i>
                   </span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#25D366] text-white">Sin adelanto</span>
+                  <span class="whitespace-nowrap text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#25D366] text-white">Sin adelanto</span>
                 </div>
                 <div class="font-semibold text-sm">Contra entrega</div>
-                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
-                  Pagas al recibir por Yape/Plin o en efectivo. Directo a WhatsApp.
+                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-relaxed">
+                  Pagas al recibir por Yape/Plin o efectivo.
                 </p>
               </button>
 
-              <!-- TARJETA: LINK DE PAGO O POS -->
               <button type="button" onclick="selectDefaultPayment('tarjeta')" id="heroPay-tarjeta"
-                      class="hero-pay-pill text-left rounded-xl p-3.5 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#C59560] text-white text-xs shadow-sm">
+                      class="hero-pay-pill text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#C59560] text-white text-xs shadow-sm flex-shrink-0">
                     <i class="fas fa-credit-card"></i>
                   </span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C59560] text-white">Link / POS</span>
+                  <span class="whitespace-nowrap text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#C59560] text-white">Link / POS</span>
                 </div>
-                <div class="font-semibold text-sm">Tarjeta débito/crédito</div>
-                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
-                  Solicita <strong>Link de pago</strong> o <strong>POS (maquinita)</strong> directo por WhatsApp.
+                <div class="font-semibold text-sm">Tarjeta</div>
+                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-relaxed">
+                  Solicita <strong>Link de pago</strong> o <strong>POS</strong> por WhatsApp.
                 </p>
               </button>
             </div>
@@ -1086,12 +1081,12 @@
         `;
 
         const pastelPalette = [
-          'bg-[#F7EFE6]/90 border-[#E7D8C6]',   // Champagne pastel cálido
-          'bg-[#EDF5F0]/90 border-dalia-200/80',// Salvia suave
-          'bg-[#F7EFF2]/90 border-[#E8D5DC]',   // Rosa empolvado pastel
-          'bg-[#F7EFE6]/90 border-[#E7D8C6]',   // Champagne pastel cálido
-          'bg-[#EDF5F0]/90 border-dalia-200/80',// Salvia suave
-          'bg-[#EEF4FC]/90 border-blue-200/80', // Celeste pastel
+          'bg-[#F7EFE6]/90 border-[#E7D8C6]',
+          'bg-[#EDF5F0]/90 border-dalia-200/80',
+          'bg-[#F7EFF2]/90 border-[#E8D5DC]',
+          'bg-[#F7EFE6]/90 border-[#E7D8C6]',
+          'bg-[#EDF5F0]/90 border-dalia-200/80',
+          'bg-[#EEF4FC]/90 border-blue-200/80',
         ];
         const sectionBg = isBlue ? pastelPalette[5] : pastelPalette[idx % 5];
         return `<div class="w-full min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl border ${sectionBg} p-3 sm:p-5"><div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">${bannerHtml}${carouselHtml}</div></div>`;
