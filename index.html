@@ -84,38 +84,48 @@
       border-color: #8AC8AA;
     }
 
-    .cat-pill {
+    .cat-zigzag-banner {
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      background: #FFFFFF;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .cat-pill img {
-      transition: transform 0.35s ease;
+    .cat-zigzag-banner:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(8, 77, 47, 0.14);
+      border-color: #0E7A4B;
     }
-    .cat-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(8, 77, 47, 0.16);
+    .cat-zigzag-banner img {
+      transition: transform 0.45s ease;
     }
-    .cat-pill:hover img {
+    .cat-zigzag-banner:hover img {
+      transform: scale(1.13);
+    }
+    .photo-clean-crop {
       transform: scale(1.07);
     }
-    .cat-pill.active {
+    .photo-clean-crop-hover:hover {
+      transform: scale(1.12);
+    }
+    .carousel-track {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .carousel-card {
+      scroll-snap-align: start;
+    }
+    .sidebar-cat-btn.active {
+      background-color: #0E7A4B;
+      color: #FFFFFF;
       border-color: #0E7A4B;
-      box-shadow: 0 0 0 2.5px #0E7A4B, 0 10px 22px rgba(14, 122, 75, 0.26);
     }
-    .cat-pill.active .cat-active-dot {
-      opacity: 1;
-      transform: scale(1);
+    .sidebar-cat-btn.active .sidebar-count {
+      background-color: rgba(255,255,255,0.22);
+      color: #FFFFFF;
     }
-    .cat-pill.blue-pill.active {
+    .sidebar-cat-btn.blue-side.active {
+      background-color: #1D4ED8;
       border-color: #1D4ED8;
-      box-shadow: 0 0 0 2.5px #1D4ED8, 0 10px 22px rgba(29, 78, 216, 0.28);
-    }
-    .cat-banner-overlay {
-      background: linear-gradient(95deg, rgba(6, 54, 33, 0.88) 0%, rgba(8, 77, 47, 0.62) 55%, rgba(6, 54, 33, 0.20) 100%);
-    }
-    .cat-banner-overlay-blue {
-      background: linear-gradient(95deg, rgba(17, 45, 114, 0.90) 0%, rgba(29, 78, 216, 0.62) 55%, rgba(17, 45, 114, 0.22) 100%);
     }
 
     .pay-card {
@@ -400,132 +410,121 @@
       </div>
     </div>
 
-    <!-- Secciones del Catálogo -->
-    <div class="flex flex-col gap-4 mb-6">
+    <!-- VISTA PRINCIPAL: CATEGORÍAS EN GUSANITO + CARRUSELES TOP -->
+    <section id="homeShowcaseView" class="space-y-6 sm:space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Catálogo de Productos</h2>
-          <p id="resultsCount" class="text-xs sm:text-sm text-ink-muted mt-0.5">Cargando arreglos...</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Explora por Categoría</h2>
+          <p class="text-xs sm:text-sm text-ink-muted mt-0.5">Toca cualquier banner para ver el catálogo completo con filtros, o pide directo desde los más destacados.</p>
         </div>
-
-        <div class="flex items-center gap-2 self-start sm:self-auto">
-          <label for="sortSelect" class="text-xs text-ink-muted font-medium">Ordenar:</label>
-          <select id="sortSelect" onchange="renderProducts()"
-                  class="bg-white border border-dalia-200 rounded-lg px-3 py-1.5 text-xs sm:text-sm text-ink font-medium outline-none focus:border-dalia-600">
-            <option value="default">Destacados</option>
-            <option value="price-asc">Precio: menor a mayor</option>
-            <option value="price-desc">Precio: mayor a menor</option>
-          </select>
-        </div>
+        <button type="button" onclick="openCategoryView('all')"
+                class="self-start sm:self-auto inline-flex items-center gap-2 text-xs font-semibold text-dalia-700 bg-white hover:bg-dalia-50 border border-dalia-200 px-3.5 py-2 rounded-xl shadow-sm transition-colors">
+          Ver todo el catálogo (<span data-count="all">0</span>) <i class="fas fa-arrow-right text-[10px]"></i>
+        </button>
       </div>
 
-      <!-- Categorías -->
-      <div id="categoryTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5">
-        <button type="button" data-filter="all" onclick="setFilter('all')"
-                class="cat-pill active h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
-          <img src="assets/hero-banner.jpg" alt="Todos los arreglos" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Todos</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="all">0</span>
-          </div>
-        </button>
+      <div id="zigzagSections" class="space-y-6 sm:space-y-9"></div>
+    </section>
 
-        <button type="button" data-filter="lagrimas" onclick="setFilter('lagrimas')"
-                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
-          <img src="assets/productos/6-lagrima-paz-hd20261030.jpg" alt="Lágrimas de piso" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Lágrimas de piso</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="lagrimas">0</span>
+    <!-- VISTA DEDICADA DE CATEGORÍA CON FILTROS AL COSTADO -->
+    <section id="categoryDetailView" class="hidden">
+      <!-- Top Breadcrumb Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-dalia-200/80">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="showHomeShowcase()"
+                  class="inline-flex items-center gap-2 bg-white hover:bg-dalia-50 border border-dalia-200 text-dalia-800 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition-colors">
+            <i class="fas fa-arrow-left text-[11px]"></i> Volver al inicio
+          </button>
+          <div>
+            <h2 id="categoryViewTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight">Catálogo completo</h2>
+            <p id="resultsCount" class="text-xs text-ink-muted">Cargando arreglos...</p>
           </div>
-        </button>
+        </div>
 
-        <button type="button" data-filter="pedestal" onclick="setFilter('pedestal')"
-                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
-          <img src="assets/productos/21-pedestal-dalia-hd20261030.jpg" alt="Parantes medianos" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Parantes medianos</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="pedestal">0</span>
-          </div>
-        </button>
-
-        <button type="button" data-filter="coronas" onclick="setFilter('coronas')"
-                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
-          <img src="assets/productos/41-corona-dalia-hd20261030.jpg" alt="Coronas y trípodes, donas" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-[13px] sm:text-[14px] font-bold leading-tight drop-shadow-sm">Coronas, trípodes y donas</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="coronas">0</span>
-          </div>
-        </button>
-
-        <button type="button" data-filter="corazones" onclick="setFilter('corazones')"
-                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
-          <img src="assets/productos/76-corazon-celestial-hd20261030.jpg" alt="Corazones" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Corazones</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="corazones">0</span>
-          </div>
-        </button>
-
-        <button type="button" data-filter="mantos" onclick="setFilter('mantos')"
-                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
-          <img src="assets/productos/38-manto-elegante-hd20261030.jpg" alt="Mantos" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Mantos</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="mantos">0</span>
-          </div>
-        </button>
-
-        <button type="button" data-filter="azul" onclick="setFilter('azul')"
-                class="cat-pill blue-pill col-span-2 sm:col-span-2 lg:col-span-1 h-16 sm:h-20 rounded-xl border border-blue-200 text-left text-white bg-blue-950">
-          <img src="assets/productos/52-corona-azul-260-hd20261030.jpg" alt="Arreglos en Azul" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="cat-banner-overlay-blue absolute inset-0"></div>
-          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-500 text-white text-[9px] flex items-center justify-center shadow">
-            <i class="fas fa-check"></i>
-          </span>
-          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
-            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Azul</span>
-            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="azul">0</span>
-          </div>
+        <button type="button" onclick="toggleMobileFilters()"
+                class="lg:hidden inline-flex items-center gap-2 bg-dalia-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm">
+          <i class="fas fa-sliders"></i> Filtros y orden
         </button>
       </div>
-    </div>
 
-    <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3"></div>
+      <div class="flex flex-col lg:flex-row gap-5 items-start">
+        <!-- SIDEBAR DE FILTROS -->
+        <aside id="categorySidebar" class="hidden lg:block w-full lg:w-64 flex-shrink-0 bg-white border border-dalia-200 rounded-2xl p-4 shadow-sm space-y-5 lg:sticky lg:top-24">
+          <!-- Ordenar -->
+          <div>
+            <label for="sortSelect" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              <i class="fas fa-arrow-up-wide-short text-dalia-600 mr-1.5"></i>Ordenar por
+            </label>
+            <select id="sortSelect" onchange="renderProducts()"
+                    class="w-full bg-dalia-50 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-ink font-medium outline-none">
+              <option value="default">Más destacados</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+            </select>
+          </div>
 
-    <!-- Empty Results -->
-    <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-dalia-200">
-      <i class="fas fa-seedling text-4xl text-dalia-500/40 mb-3"></i>
-      <p class="font-serif text-xl font-semibold text-ink">No encontramos arreglos con esa búsqueda</p>
-      <p class="text-sm text-ink-muted mt-1">Prueba otra palabra o vuelve a ver todo el catálogo.</p>
-      <button onclick="resetFilters()" class="mt-4 bg-dalia-600 hover:bg-dalia-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
-        Ver todo el catálogo
-      </button>
-    </div>
+          <!-- Categorías -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              <i class="fas fa-layer-group text-dalia-600 mr-1.5"></i>Categorías
+            </p>
+            <div id="sidebarCategories" class="space-y-1.5"></div>
+          </div>
+
+          <!-- Rango de precio -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              <i class="fas fa-tag text-dalia-600 mr-1.5"></i>Precio
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer text-ink">
+                <input type="radio" name="priceRange" value="all" checked onchange="setPriceRange(this.value)" class="accent-dalia-600" />
+                <span>Todos los precios</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-ink">
+                <input type="radio" name="priceRange" value="0-150" onchange="setPriceRange(this.value)" class="accent-dalia-600" />
+                <span>Económicos (hasta S/ 150)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-ink">
+                <input type="radio" name="priceRange" value="150-250" onchange="setPriceRange(this.value)" class="accent-dalia-600" />
+                <span>S/ 150 a S/ 250</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-ink">
+                <input type="radio" name="priceRange" value="250-9999" onchange="setPriceRange(this.value)" class="accent-dalia-600" />
+                <span>Premium (más de S/ 250)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filtro rápido Azul -->
+          <div class="pt-3 border-t border-dalia-100">
+            <label class="flex items-center gap-2 text-xs font-semibold text-blue-800 cursor-pointer">
+              <input id="onlyBlueCheck" type="checkbox" onchange="renderProducts()" class="w-4 h-4 accent-blue-600 rounded" />
+              <span>Solo arreglos en tonos azules</span>
+            </label>
+          </div>
+
+          <button type="button" onclick="resetFilters()"
+                  class="w-full text-xs font-semibold text-dalia-700 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 py-2 rounded-xl transition-colors">
+            Limpiar filtros
+          </button>
+        </aside>
+
+        <!-- GRILLA DE PRODUCTOS -->
+        <div class="flex-1 w-full min-w-0">
+          <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3"></div>
+
+          <div id="noResults" class="hidden text-center py-14 bg-white rounded-2xl border border-dalia-200">
+            <i class="fas fa-seedling text-4xl text-dalia-500/40 mb-3"></i>
+            <p class="font-serif text-xl font-semibold text-ink">No encontramos arreglos con esos filtros</p>
+            <p class="text-sm text-ink-muted mt-1">Prueba otro rango de precio o categoría.</p>
+            <button onclick="resetFilters()" class="mt-4 bg-dalia-600 hover:bg-dalia-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+              Ver todos los arreglos
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER COMPACTO -->
@@ -851,7 +850,18 @@
 
     let currentFilter = 'all';
     let currentSearch = '';
-    let preferredPayment = 'contraentrega'; // 'yape' | 'contraentrega' | 'efectivo'
+    let currentPriceRange = 'all';
+    let currentView = 'home'; // 'home' | 'category'
+    let preferredPayment = 'contraentrega';
+
+    const CATEGORY_SECTIONS = [
+      { key: 'lagrimas',  title: 'Lágrimas de piso',          subtitle: 'Elegantes y sobrias · Desde S/ 89',     image: 'assets/productos/6-lagrima-paz-hd20261030.jpg',      accent: 'green' },
+      { key: 'pedestal',  title: 'Parantes medianos',         subtitle: 'Altura 1.30m · Presencia distinguida',  image: 'assets/productos/21-pedestal-dalia-hd20261030.jpg',  accent: 'green' },
+      { key: 'coronas',   title: 'Coronas, trípodes y donas', subtitle: 'Gran formato 1.80m · Los más pedidos',  image: 'assets/productos/41-corona-dalia-hd20261030.jpg',    accent: 'green' },
+      { key: 'corazones', title: 'Corazones',                 subtitle: 'Homenaje lleno de afecto y respeto',    image: 'assets/productos/76-corazon-celestial-hd20261030.jpg', accent: 'green' },
+      { key: 'mantos',    title: 'Mantos',                    subtitle: 'Para ataúd · Rosas y lirios frescos',   image: 'assets/productos/38-manto-elegante-hd20261030.jpg',  accent: 'green' },
+      { key: 'azul',      title: 'Arreglos en Azul',          subtitle: 'Tonos azules, celestes e iris',         image: 'assets/productos/52-corona-azul-260-hd20261030.jpg', accent: 'blue'  },
+    ];
     let modalPayment = 'contraentrega';
     let checkoutMode = 'single'; // 'single' | 'cart'
     let activeProduct = null;
@@ -885,28 +895,196 @@
         .replace(/"/g, '&quot;');
     }
 
+    function getCategoryProducts(catKey) {
+      if (catKey === 'all') return products;
+      if (catKey === 'azul') return products.filter(p => Boolean(p.isBlue));
+      return products.filter(p => p.category === catKey);
+    }
+
+    function getTopCarouselProducts(catKey) {
+      const list = getCategoryProducts(catKey);
+      const featured = list.filter(p => p.badge);
+      const economical = [...list].filter(p => !p.badge).sort((a, b) => a.price - b.price);
+      return [...featured, ...economical].slice(0, 8);
+    }
+
     function updateCategoryCounts() {
       const counts = {
         all: products.length,
-        lagrimas: products.filter(p => p.category === 'lagrimas').length,
-        pedestal: products.filter(p => p.category === 'pedestal').length,
-        coronas: products.filter(p => p.category === 'coronas').length,
-        corazones: products.filter(p => p.category === 'corazones').length,
-        mantos: products.filter(p => p.category === 'mantos').length,
-        azul: products.filter(p => p.isBlue).length,
+        lagrimas: getCategoryProducts('lagrimas').length,
+        pedestal: getCategoryProducts('pedestal').length,
+        coronas: getCategoryProducts('coronas').length,
+        corazones: getCategoryProducts('corazones').length,
+        mantos: getCategoryProducts('mantos').length,
+        azul: getCategoryProducts('azul').length,
       };
       Object.entries(counts).forEach(([key, val]) => {
-        const el = document.querySelector(`[data-count="${key}"]`);
-        if (el) el.textContent = val;
+        document.querySelectorAll(`[data-count="${key}"]`).forEach(el => {
+          el.textContent = val;
+        });
       });
     }
 
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === filter);
-      });
+    function renderZigzagShowcase() {
+      const container = document.getElementById('zigzagSections');
+      if (!container) return;
+
+      container.innerHTML = CATEGORY_SECTIONS.map((sec, idx) => {
+        const isBannerRight = idx % 2 === 1;
+        const allInCat = getCategoryProducts(sec.key);
+        const topItems = getTopCarouselProducts(sec.key);
+        const minPrice = allInCat.length ? Math.min(...allInCat.map(p => Number(p.price))) : 0;
+        const isBlue = sec.accent === 'blue';
+        const btnBg = isBlue ? 'bg-blue-700 hover:bg-blue-800' : 'bg-dalia-600 hover:bg-dalia-700';
+        const tagBg = isBlue ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-dalia-50 text-dalia-800 border-dalia-200';
+        const trackId = `carousel-${sec.key}`;
+
+        const bannerHtml = `
+          <div class="lg:col-span-4 ${isBannerRight ? 'lg:order-2' : 'lg:order-1'}">
+            <div onclick="openCategoryView('${sec.key}')" role="button" tabindex="0"
+                 class="cat-zigzag-banner cursor-pointer h-full min-h-[280px] sm:min-h-[320px] rounded-2xl border border-dalia-200 shadow-sm flex flex-col justify-between">
+              <div class="relative flex-1 bg-white overflow-hidden flex items-center justify-center p-2">
+                <img src="${escapeHtml(sec.image)}" alt="${escapeHtml(sec.title)}"
+                     class="w-full h-48 sm:h-56 object-contain photo-clean-crop" />
+                <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${tagBg} shadow-sm">
+                  ${allInCat.length} arreglos · Desde S/ ${minPrice.toFixed(0)}
+                </span>
+              </div>
+              <div class="p-4 bg-white border-t border-dalia-100 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink leading-tight">${escapeHtml(sec.title)}</h3>
+                  <p class="text-[11px] text-ink-muted mt-0.5">${escapeHtml(sec.subtitle)}</p>
+                </div>
+                <span class="flex-shrink-0 inline-flex items-center gap-1.5 ${btnBg} text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition-colors">
+                  Ver todos <i class="fas fa-arrow-right text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const cardsHtml = topItems.map((p, i) => {
+          const pillLabel = p.badge ? p.badge : (i < 2 ? 'Económico' : 'Top');
+          const pillStyle = p.badge ? 'bg-dalia-600 text-white' : 'bg-dalia-100 text-dalia-800';
+          return `
+            <article class="carousel-card flex-shrink-0 w-[178px] sm:w-[200px] bg-white rounded-2xl border border-dalia-200/80 hover:border-dalia-500 overflow-hidden flex flex-col shadow-sm transition-all">
+              <div onclick="openProductModal(${p.id})" class="relative aspect-[5/4] bg-white border-b border-dalia-100 overflow-hidden flex items-center justify-center p-1.5 cursor-pointer">
+                <span class="absolute top-2 left-2 z-10 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${pillStyle} shadow-sm">${escapeHtml(pillLabel)}</span>
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy"
+                     class="w-full h-full object-contain photo-clean-crop photo-clean-crop-hover transition-transform duration-300" />
+              </div>
+              <div class="p-2.5 flex flex-col flex-1 gap-1">
+                <h4 onclick="openProductModal(${p.id})" class="font-serif text-[15px] font-bold text-ink leading-tight cursor-pointer hover:text-dalia-700 line-clamp-2">${escapeHtml(p.name)}</h4>
+                <div class="mt-auto pt-2 border-t border-dalia-100 space-y-1.5">
+                  <div class="font-serif text-lg font-bold text-ink">S/ ${Number(p.price).toFixed(2)} <span class="text-[10px] font-sans font-normal text-ink-muted">PEN</span></div>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="openSingleCheckout(${p.id})"
+                            class="flex-1 inline-flex items-center justify-center gap-1 bg-dalia-600 hover:bg-dalia-700 text-white text-[11px] font-semibold py-1.5 px-2 rounded-lg transition-colors">
+                      <i class="fab fa-whatsapp text-xs"></i> Pedir
+                    </button>
+                    <button type="button" onclick="quickAddToCart(${p.id})"
+                            class="inline-flex items-center justify-center bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-[11px] py-1.5 px-2 rounded-lg"
+                            title="Agregar al pedido">
+                      <i class="fas fa-shopping-bag text-[11px]"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const carouselHtml = `
+          <div class="lg:col-span-8 ${isBannerRight ? 'lg:order-1' : 'lg:order-2'} bg-white/80 border border-dalia-200/80 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-dalia-700">Top y más económicos</span>
+                <h4 class="font-serif text-lg font-bold text-ink leading-tight">Selección de ${escapeHtml(sec.title)}</h4>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="scrollCarousel('${trackId}', -1)"
+                        class="w-8 h-8 rounded-full bg-white hover:bg-dalia-50 border border-dalia-200 text-ink flex items-center justify-center shadow-sm transition-colors"
+                        title="Anterior">
+                  <i class="fas fa-chevron-left text-xs"></i>
+                </button>
+                <button type="button" onclick="scrollCarousel('${trackId}', 1)"
+                        class="w-8 h-8 rounded-full bg-white hover:bg-dalia-50 border border-dalia-200 text-ink flex items-center justify-center shadow-sm transition-colors"
+                        title="Siguiente">
+                  <i class="fas fa-chevron-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="${trackId}" class="carousel-track flex gap-3 overflow-x-auto pb-1 no-scrollbar">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+
+        return `<div class="grid lg:grid-cols-12 gap-4 items-stretch">${bannerHtml}${carouselHtml}</div>`;
+      }).join('');
+    }
+
+    function scrollCarousel(trackId, direction) {
+      const el = document.getElementById(trackId);
+      if (!el) return;
+      el.scrollBy({ left: direction * 420, behavior: 'smooth' });
+    }
+
+    function renderSidebarCategories() {
+      const box = document.getElementById('sidebarCategories');
+      if (!box) return;
+      const items = [
+        { key: 'all', title: 'Todos los arreglos', isBlue: false },
+        ...CATEGORY_SECTIONS.map(s => ({ key: s.key, title: s.title, isBlue: s.key === 'azul' }))
+      ];
+      box.innerHTML = items.map(item => `
+        <button type="button" data-side-filter="${item.key}" onclick="setFilter('${item.key}')"
+                class="sidebar-cat-btn ${item.isBlue ? 'blue-side' : ''} ${currentFilter === item.key ? 'active' : ''} w-full flex items-center justify-between px-3 py-2 rounded-xl border border-dalia-200/80 bg-dalia-50/40 hover:border-dalia-500 text-xs font-semibold text-ink transition-colors">
+          <span class="truncate pr-2">${escapeHtml(item.title)}</span>
+          <span class="sidebar-count text-[10px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="${item.key}">${getCategoryProducts(item.key).length}</span>
+        </button>
+      `).join('');
+    }
+
+    function openCategoryView(filter, updateHash = true) {
+      currentView = 'category';
+      currentFilter = filter || 'all';
+      document.getElementById('homeShowcaseView').classList.add('hidden');
+      document.getElementById('categoryDetailView').classList.remove('hidden');
+      const sec = CATEGORY_SECTIONS.find(s => s.key === currentFilter);
+      document.getElementById('categoryViewTitle').textContent = sec ? sec.title : 'Catálogo completo';
+      renderSidebarCategories();
       renderProducts();
+      if (updateHash) {
+        const nextHash = `#categoria-${currentFilter}`;
+        if (location.hash !== nextHash) history.pushState(null, '', nextHash);
+      }
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showHomeShowcase(updateHash = true) {
+      currentView = 'home';
+      document.getElementById('categoryDetailView').classList.add('hidden');
+      document.getElementById('homeShowcaseView').classList.remove('hidden');
+      if (updateHash && location.hash.startsWith('#categoria-')) {
+        history.pushState(null, '', location.pathname + location.search);
+      }
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleMobileFilters() {
+      const sb = document.getElementById('categorySidebar');
+      if (sb) sb.classList.toggle('hidden');
+    }
+
+    function setPriceRange(val) {
+      currentPriceRange = val;
+      renderProducts();
+    }
+
+    function setFilter(filter) {
+      openCategoryView(filter);
     }
 
     function syncSearch(val) {
@@ -917,12 +1095,23 @@
       if (d && d.value !== val) d.value = val;
       if (m && m.value !== val) m.value = val;
       if (clr) clr.classList.toggle('hidden', !currentSearch);
-      renderProducts();
+      if (currentSearch && currentView === 'home') {
+        openCategoryView('all', false);
+      } else if (currentView === 'category') {
+        renderProducts();
+      }
     }
 
     function resetFilters() {
+      currentPriceRange = 'all';
+      const allRadio = document.querySelector('input[name="priceRange"][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      const blueChk = document.getElementById('onlyBlueCheck');
+      if (blueChk) blueChk.checked = false;
+      const sortEl = document.getElementById('sortSelect');
+      if (sortEl) sortEl.value = 'default';
       syncSearch('');
-      setFilter('all');
+      openCategoryView('all');
     }
 
     function selectDefaultPayment(method) {
@@ -956,7 +1145,15 @@
       const noRes = document.getElementById('noResults');
       const countEl = document.getElementById('resultsCount');
       const sort = document.getElementById('sortSelect')?.value || 'default';
+      const onlyBlue = document.getElementById('onlyBlueCheck')?.checked || false;
       const q = currentSearch.toLowerCase();
+
+      let [minP, maxP] = [0, Infinity];
+      if (currentPriceRange && currentPriceRange !== 'all') {
+        const parts = currentPriceRange.split('-').map(Number);
+        minP = parts[0] || 0;
+        maxP = parts[1] || Infinity;
+      }
 
       let list = products.filter(p => {
         const matchCat =
@@ -964,13 +1161,16 @@
           currentFilter === 'azul' ? Boolean(p.isBlue) :
           p.category === currentFilter;
 
+        const matchBlue = !onlyBlue || Boolean(p.isBlue);
+        const matchPrice = Number(p.price) >= minP && Number(p.price) <= maxP;
+
         const matchQ = !q ||
           p.name.toLowerCase().includes(q) ||
           (p.description || '').toLowerCase().includes(q) ||
           (p.flowers || []).some(f => f.toLowerCase().includes(q)) ||
           (p.categoryLabel || '').toLowerCase().includes(q);
 
-        return matchCat && matchQ;
+        return matchCat && matchBlue && matchPrice && matchQ;
       });
 
       if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
@@ -1008,7 +1208,7 @@
             ${badgeChip}
             <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"
                  loading="lazy"
-                 class="w-full h-full object-contain transition-transform duration-300 hover:scale-105" />
+                 class="w-full h-full object-contain photo-clean-crop photo-clean-crop-hover transition-transform duration-300" />
           </div>
 
           <div class="p-2.5 sm:p-3 flex flex-col flex-1 gap-1.5">
@@ -1338,9 +1538,18 @@
     }
 
     function checkProductHash() {
-      const match = location.hash.match(/^#producto-(\d+)$/i);
-      if (match) {
-        openProductModal(Number(match[1]), false);
+      const prodMatch = location.hash.match(/^#producto-(\d+)$/i);
+      if (prodMatch) {
+        openProductModal(Number(prodMatch[1]), false);
+        return;
+      }
+      const catMatch = location.hash.match(/^#categoria-([a-z0-9_-]+)$/i);
+      if (catMatch) {
+        openCategoryView(catMatch[1].toLowerCase(), false);
+        return;
+      }
+      if (currentView === 'category' && !location.hash.startsWith('#categoria-')) {
+        showHomeShowcase(false);
       }
     }
 
@@ -1685,6 +1894,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       applyStoreConfigToUI();
+      renderZigzagShowcase();
+      renderSidebarCategories();
       updateCategoryCounts();
       renderProducts();
       updateCartUI();
