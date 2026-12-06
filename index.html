@@ -84,20 +84,38 @@
       border-color: #8AC8AA;
     }
 
-    .cat-pill.active {
-      background-color: #0E7A4B;
-      color: #FFFFFF;
-      border-color: #0E7A4B;
-      box-shadow: 0 6px 16px rgba(14, 122, 75, 0.22);
+    .cat-pill {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .cat-pill.active .cat-count {
-      background-color: rgba(255,255,255,0.22);
-      color: #FFFFFF;
+    .cat-pill img {
+      transition: transform 0.35s ease;
+    }
+    .cat-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(8, 77, 47, 0.16);
+    }
+    .cat-pill:hover img {
+      transform: scale(1.07);
+    }
+    .cat-pill.active {
+      border-color: #0E7A4B;
+      box-shadow: 0 0 0 2.5px #0E7A4B, 0 10px 22px rgba(14, 122, 75, 0.26);
+    }
+    .cat-pill.active .cat-active-dot {
+      opacity: 1;
+      transform: scale(1);
     }
     .cat-pill.blue-pill.active {
-      background-color: #1D4ED8;
       border-color: #1D4ED8;
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+      box-shadow: 0 0 0 2.5px #1D4ED8, 0 10px 22px rgba(29, 78, 216, 0.28);
+    }
+    .cat-banner-overlay {
+      background: linear-gradient(95deg, rgba(6, 54, 33, 0.88) 0%, rgba(8, 77, 47, 0.62) 55%, rgba(6, 54, 33, 0.20) 100%);
+    }
+    .cat-banner-overlay-blue {
+      background: linear-gradient(95deg, rgba(17, 45, 114, 0.90) 0%, rgba(29, 78, 216, 0.62) 55%, rgba(17, 45, 114, 0.22) 100%);
     }
 
     .pay-card {
@@ -402,48 +420,96 @@
       </div>
 
       <!-- Categorías -->
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <div id="categoryTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5">
         <button type="button" data-filter="all" onclick="setFilter('all')"
-                class="cat-pill active flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
-          <span>Todos</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="all">0</span>
+                class="cat-pill active h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
+          <img src="assets/hero-banner.jpg" alt="Todos los arreglos" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Todos</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="all">0</span>
+          </div>
         </button>
 
         <button type="button" data-filter="lagrimas" onclick="setFilter('lagrimas')"
-                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
-          <span>Lágrimas de piso</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="lagrimas">0</span>
+                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
+          <img src="assets/productos/6-lagrima-paz-hd20261030.jpg" alt="Lágrimas de piso" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Lágrimas de piso</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="lagrimas">0</span>
+          </div>
         </button>
 
         <button type="button" data-filter="pedestal" onclick="setFilter('pedestal')"
-                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
-          <span>Parantes medianos</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="pedestal">0</span>
+                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
+          <img src="assets/productos/21-pedestal-dalia-hd20261030.jpg" alt="Parantes medianos" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Parantes medianos</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="pedestal">0</span>
+          </div>
         </button>
 
         <button type="button" data-filter="coronas" onclick="setFilter('coronas')"
-                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
-          <span>Coronas y trípodes, donas</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="coronas">0</span>
+                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
+          <img src="assets/productos/41-corona-dalia-hd20261030.jpg" alt="Coronas y trípodes, donas" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-[13px] sm:text-[14px] font-bold leading-tight drop-shadow-sm">Coronas, trípodes y donas</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="coronas">0</span>
+          </div>
         </button>
 
         <button type="button" data-filter="corazones" onclick="setFilter('corazones')"
-                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
-          <span>Corazones</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="corazones">0</span>
+                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
+          <img src="assets/productos/76-corazon-celestial-hd20261030.jpg" alt="Corazones" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Corazones</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="corazones">0</span>
+          </div>
         </button>
 
         <button type="button" data-filter="mantos" onclick="setFilter('mantos')"
-                class="cat-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-dalia-200 bg-white text-ink hover:border-dalia-500 transition-all">
-          <span>Mantos</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-dalia-100 text-dalia-800" data-count="mantos">0</span>
+                class="cat-pill h-16 sm:h-20 rounded-xl border border-dalia-200 text-left text-white bg-dalia-900">
+          <img src="assets/productos/38-manto-elegante-hd20261030.jpg" alt="Mantos" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#25D366] text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Mantos</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="mantos">0</span>
+          </div>
         </button>
 
         <button type="button" data-filter="azul" onclick="setFilter('azul')"
-                class="cat-pill blue-pill flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blue-200 bg-blue-50/70 text-blue-900 hover:border-blue-500 transition-all">
-          <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
-          <span>Azul</span>
-          <span class="cat-count text-[11px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800" data-count="azul">0</span>
+                class="cat-pill blue-pill col-span-2 sm:col-span-2 lg:col-span-1 h-16 sm:h-20 rounded-xl border border-blue-200 text-left text-white bg-blue-950">
+          <img src="assets/productos/52-corona-azul-260-hd20261030.jpg" alt="Arreglos en Azul" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="cat-banner-overlay-blue absolute inset-0"></div>
+          <span class="cat-active-dot opacity-0 scale-75 transition-all absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-500 text-white text-[9px] flex items-center justify-center shadow">
+            <i class="fas fa-check"></i>
+          </span>
+          <div class="relative z-10 h-full p-2.5 flex flex-col justify-between">
+            <span class="font-serif text-sm sm:text-[15px] font-bold leading-tight drop-shadow-sm">Azul</span>
+            <span class="cat-count self-start text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white" data-count="azul">0</span>
+          </div>
         </button>
       </div>
     </div>
