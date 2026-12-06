@@ -915,12 +915,12 @@
     let preferredPayment = 'contraentrega';
 
     const CATEGORY_SECTIONS = [
-      { key: 'lagrimas',  title: 'Lágrimas de piso',          subtitle: 'Elegantes y sobrias · Desde S/ 89',     image: 'assets/productos/6-lagrima-paz-hd20261030.jpg',      accent: 'green' },
-      { key: 'pedestal',  title: 'Parantes medianos',         subtitle: 'Altura 1.30m · Presencia distinguida',  image: 'assets/productos/21-pedestal-dalia-hd20261030.jpg',  accent: 'green' },
-      { key: 'coronas',   title: 'Coronas, trípodes y donas', subtitle: 'Gran formato 1.80m · Los más pedidos',  image: 'assets/productos/41-corona-dalia-hd20261030.jpg',    accent: 'green' },
-      { key: 'corazones', title: 'Corazones',                 subtitle: 'Homenaje lleno de afecto y respeto',    image: 'assets/productos/76-corazon-celestial-hd20261030.jpg', accent: 'green' },
-      { key: 'mantos',    title: 'Mantos',                    subtitle: 'Para ataúd · Rosas y lirios frescos',   image: 'assets/productos/38-manto-elegante-hd20261030.jpg',  accent: 'green' },
-      { key: 'azul',      title: 'Arreglos en Azul',          subtitle: 'Tonos azules, celestes e iris',         image: 'assets/productos/52-corona-azul-260-hd20261030.jpg', accent: 'blue'  },
+      { key: 'lagrimas',  title: 'Lágrimas de piso',          subtitle: 'Elegantes y sobrias · Desde S/ 89',     image: 'assets/portadas/lagrimas.jpg',                       accent: 'green', isCover: true },
+      { key: 'pedestal',  title: 'Parantes medianos',         subtitle: 'Altura 1.30m · Presencia distinguida',  image: 'assets/portadas/pedestal.jpg',                       accent: 'green', isCover: true },
+      { key: 'coronas',   title: 'Coronas, trípodes y donas', subtitle: 'Gran formato 1.80m · Los más pedidos',  image: 'assets/portadas/coronas.jpg',                        accent: 'green', isCover: true },
+      { key: 'corazones', title: 'Corazones',                 subtitle: 'Homenaje lleno de afecto y respeto',    image: 'assets/portadas/corazones.jpg',                      accent: 'green', isCover: true },
+      { key: 'mantos',    title: 'Mantos',                    subtitle: 'Para ataúd · Rosas y lirios frescos',   image: 'assets/portadas/mantos.jpg',                         accent: 'green', isCover: true },
+      { key: 'azul',      title: 'Arreglos en Azul',          subtitle: 'Tonos azules, celestes e iris',         image: 'assets/productos/52-corona-azul-260-hd20261030.jpg', accent: 'blue',  isCover: false },
     ];
     let modalPayment = 'contraentrega';
     let checkoutMode = 'single'; // 'single' | 'cart'
@@ -999,12 +999,16 @@
 
         const overlayClass = isBlue ? 'cat-banner-soft-bottom-blue' : 'cat-banner-soft-bottom';
 
+        const bannerImgClass = sec.isCover
+          ? 'absolute inset-0 w-full h-full object-cover object-right'
+          : 'absolute inset-0 w-full h-full object-contain p-2 pb-16 bg-white';
+
         const bannerHtml = `
           <div class="min-w-0 lg:col-span-4 ${isBannerRight ? 'lg:order-2' : 'lg:order-1'}">
             <div onclick="openCategoryView('${sec.key}')" role="button" tabindex="0"
-                 class="cat-zigzag-banner cursor-pointer aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px] rounded-2xl border border-dalia-200/80 shadow-sm text-white bg-white">
+                 class="cat-zigzag-banner cursor-pointer aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px] rounded-2xl border border-dalia-200/80 shadow-sm text-white ${sec.isCover ? 'bg-[#2c221d]' : 'bg-white'}">
               <img src="${escapeHtml(sec.image)}" alt="${escapeHtml(sec.title)}"
-                   class="absolute inset-0 w-full h-full object-contain p-2 pb-16 bg-white" />
+                   class="${bannerImgClass}" />
               <div class="${overlayClass} absolute inset-0"></div>
               <span class="relative z-10 inline-block m-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-ink shadow-sm">
                 ${allInCat.length} arreglos · Desde S/ ${minPrice.toFixed(0)}
