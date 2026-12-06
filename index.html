@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dalia Florería – Tienda Virtual de Arreglos Fúnebres en Lima</title>
-  <meta name="description" content="Dalia Florería – Lágrimas de piso, parantes medianos, coronas, trípodes, donas, corazones y mantos fúnebres en Lima. Pago con Yape, contra entrega por WhatsApp o efectivo." />
+  <title>Dalia Florería – Arreglos Fúnebres con Envíos a Lima y Callao</title>
+  <meta name="description" content="Lágrimas de piso, parantes medianos, coronas, trípodes, donas, corazones y mantos fúnebres en Lima y Callao. Pago contra entrega, Yape/Plin y Tarjeta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.daliafloreria.com/" />
+  <meta property="og:title" content="Dalia Florería – Catálogo de Arreglos Fúnebres (Lima y Callao)" />
+  <meta property="og:description" content="Atención 24/7 · Envíos a velatorios y domicilios en Lima y Callao. Pago contra entrega, Yape/Plin y Tarjeta. Dedicatoria incluida." />
+  <meta property="og:image" content="https://www.daliafloreria.com/assets/hero-banner.jpg" />
   <link rel="canonical" href="https://www.daliafloreria.com/" />
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -340,24 +345,37 @@
 
   <!-- BANNER PRINCIPAL -->
   <section id="heroSection" class="hero-bg text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-9">
-      <div class="grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-        <div class="lg:col-span-5 space-y-4">
-          <h1 id="heroTitleText" class="font-serif text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <div class="grid lg:grid-cols-12 gap-4 lg:gap-8 items-center">
+        <div class="lg:col-span-5 space-y-2.5 sm:space-y-4">
+          <h1 id="heroTitleText" class="font-serif text-2xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
             Arreglos Fúnebres con Envíos a todo Lima y Callao
           </h1>
 
-          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1 text-xs font-medium">
-            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-[11px] sm:text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse flex-shrink-0"></span>
             <span id="heroBadgeText">Atención 24/7 · Entrega rápida en velatorios y domicilios de Lima y Callao</span>
           </div>
 
-          <p id="heroSubtitleText" class="text-dalia-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
+          <p id="heroSubtitleText" class="hidden sm:block text-dalia-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
             Elige tu arreglo directamente del catálogo, selecciona cómo prefieres pagar y recibe
             <strong class="text-white font-semibold">seguimiento en tiempo real por WhatsApp</strong> con foto antes del envío.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <!-- Mobile compact payment pills -->
+          <div class="flex sm:hidden flex-wrap items-center gap-1.5 pt-0.5">
+            <button type="button" onclick="openYapeQrModal()" class="inline-flex items-center gap-1 bg-yape/90 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+              <i class="fas fa-qrcode text-[10px]"></i> Yape / Plin
+            </button>
+            <span class="inline-flex items-center gap-1 bg-[#25D366]/90 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+              <i class="fab fa-whatsapp text-[11px]"></i> Contra entrega
+            </span>
+            <span class="inline-flex items-center gap-1 bg-[#C59560]/95 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+              <i class="fas fa-credit-card text-[10px]"></i> Tarjeta / POS
+            </span>
+          </div>
+
+          <div class="hidden sm:flex flex-wrap items-center gap-3 pt-1">
             <a href="#catalogo"
                class="inline-flex items-center gap-2 bg-white text-dalia-800 hover:bg-dalia-50 font-semibold text-sm px-5 py-3 rounded-xl shadow-lg transition-all">
               Ver Catálogo <i class="fas fa-arrow-down text-xs"></i>
@@ -369,7 +387,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7">
+        <div class="hidden sm:block lg:col-span-7">
           <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3.5">
               <span class="text-xs font-semibold uppercase tracking-wider text-dalia-100">
@@ -1040,7 +1058,7 @@
                 <div class="mt-auto pt-2 space-y-2">
                   <div class="font-sans text-[15px] sm:text-base font-bold text-dalia-700 leading-none">S/ ${Number(p.price).toFixed(2)}</div>
                   <div class="flex flex-col gap-1.5">
-                    <button type="button" onclick="openSingleCheckout(${p.id})"
+                    <button type="button" onclick="quickOrderWhatsApp(${p.id})"
                             class="w-full inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5c] text-white text-[11px] sm:text-xs font-semibold py-2 px-3 rounded-full shadow-sm transition-colors">
                       <i class="fab fa-whatsapp text-sm"></i> Pedir
                     </button>
@@ -1319,14 +1337,18 @@
               </div>
 
               <div class="flex gap-1.5">
+                <button type="button" onclick="quickOrderWhatsApp(${p.id})"
+                        class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5c] text-white text-[11px] sm:text-xs font-semibold py-2 px-2 rounded-lg transition-colors shadow-sm">
+                  <i class="fab fa-whatsapp text-sm"></i> <span>Pedir</span>
+                </button>
                 <button type="button" onclick="openSingleCheckout(${p.id})"
-                        class="flex-1 inline-flex items-center justify-center gap-1.5 bg-dalia-600 hover:bg-dalia-700 text-white text-[11px] sm:text-xs font-semibold py-2 px-2 rounded-lg transition-colors shadow-sm">
-                  <i class="fab fa-whatsapp text-sm"></i> <span>Pedir ahora</span>
+                        class="inline-flex items-center justify-center bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-[11px] font-semibold py-2 px-2 rounded-lg transition-colors"
+                        title="Personalizar pago y dedicatoria">
+                  <i class="fas fa-pen text-[10px]"></i>
                 </button>
                 <button type="button" onclick="quickAddToCart(${p.id})"
-                        class="inline-flex items-center justify-center gap-0.5 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-[11px] font-semibold py-2 px-2 rounded-lg transition-colors"
+                        class="inline-flex items-center justify-center bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-[11px] font-semibold py-2 px-2 rounded-lg transition-colors"
                         title="Agregar al pedido">
-                  <i class="fas fa-plus text-[9px]"></i>
                   <i class="fas fa-shopping-bag text-[11px]"></i>
                 </button>
               </div>
@@ -1560,13 +1582,13 @@
                 <span class="text-[11px] font-semibold text-dalia-700 bg-dalia-50 px-2.5 py-1 rounded-full">Yape · Contra entrega</span>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
-                <button type="button" onclick="closeProductModal(false); openSingleCheckout(${p.id})"
-                        class="flex-1 inline-flex items-center justify-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors shadow-md">
-                  <i class="fab fa-whatsapp text-base"></i> Pedir ahora
+                <button type="button" onclick="quickOrderWhatsApp(${p.id})"
+                        class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5c] text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors shadow-md">
+                  <i class="fab fa-whatsapp text-base"></i> Pedir por WhatsApp
                 </button>
-                <button type="button" onclick="quickAddToCart(${p.id})"
-                        class="inline-flex items-center justify-center gap-2 bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
-                  <i class="fas fa-shopping-bag text-xs"></i> Agregar
+                <button type="button" onclick="closeProductModal(false); openSingleCheckout(${p.id})"
+                        class="inline-flex items-center justify-center gap-2 bg-dalia-600 hover:bg-dalia-700 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
+                  <i class="fas fa-pen text-xs"></i> Personalizar
                 </button>
               </div>
             </div>
@@ -1723,6 +1745,21 @@
       text += `- WhatsApp seguimiento: ${details.phone || 'Este mismo numero'}\n`;
       text += `----------------------------`;
       return text;
+    }
+
+    function quickOrderWhatsApp(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      saveLastOrderMeta(p.name);
+      recordOrderToServer([{ ...p, qty: 1 }], 'Consulta / Pedido rápido WSP', {
+        name: '', phone: '', deceased: '', ribbon: '', address: '', datetime: ''
+      });
+      const msg = `${EMOJI.flower} Hola *${STORE_CONFIG.name}*, quiero pedir este arreglo:\n\n` +
+        `${EMOJI.bouquet} *${p.name}* _(${getCategoryDisplayName(p)})_\n` +
+        `${EMOJI.money} *Precio:* S/ ${Number(p.price).toFixed(2)} PEN\n` +
+        `${EMOJI.camera} *Ver arreglo:* ${buildProductUrl(p.id)}\n\n` +
+        `¿Tienen disponibilidad para envío hoy?`;
+      openWhatsAppMessage(msg);
     }
 
     function openWhatsAppMessage(message) {
@@ -1969,7 +2006,7 @@
       let pageReady = false;
       let finished = false;
       const startTime = performance.now();
-      const minDuration = 1150;
+      const minDuration = 350;
 
       function applyProgress(p) {
         const clamped = Math.max(0, Math.min(100, p));
