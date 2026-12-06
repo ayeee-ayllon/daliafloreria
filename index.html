@@ -104,19 +104,19 @@
       transition: transform 0.45s ease;
     }
     .cat-zigzag-banner:hover img {
-      transform: scale(1.13);
+      transform: scale(1.03);
     }
     .cat-banner-soft-bottom {
-      background: linear-gradient(180deg, rgba(6, 54, 33, 0.00) 42%, rgba(6, 54, 33, 0.55) 75%, rgba(6, 54, 33, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(6, 54, 33, 0.00) 58%, rgba(6, 54, 33, 0.65) 82%, rgba(6, 54, 33, 0.92) 100%);
     }
     .cat-banner-soft-bottom-blue {
-      background: linear-gradient(180deg, rgba(17, 45, 114, 0.00) 42%, rgba(17, 45, 114, 0.55) 75%, rgba(17, 45, 114, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(17, 45, 114, 0.00) 58%, rgba(17, 45, 114, 0.65) 82%, rgba(17, 45, 114, 0.92) 100%);
     }
     .photo-clean-crop {
-      transform: scale(1.07);
+      transform: none;
     }
     .photo-clean-crop-hover:hover {
-      transform: scale(1.12);
+      transform: scale(1.03);
     }
     .carousel-track {
       scroll-snap-type: x mandatory;
@@ -684,14 +684,14 @@
               2. Datos de entrega
             </label>
 
-            <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="grid sm:grid-cols-2 gap-2.5 items-end">
               <div>
-                <label for="orderName" class="block text-[11px] font-semibold text-ink-muted mb-1">Tu nombre</label>
+                <label for="orderName" class="block text-[11px] font-semibold text-ink-muted mb-1 whitespace-nowrap">Tu nombre</label>
                 <input id="orderName" type="text" placeholder="Ej. María Quispe"
                        class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
               </div>
               <div>
-                <label for="orderPhone" class="block text-[11px] font-semibold text-ink-muted mb-1">Tu WhatsApp (para seguimiento)</label>
+                <label for="orderPhone" class="block text-[11px] font-semibold text-ink-muted mb-1 whitespace-nowrap">Tu WhatsApp</label>
                 <input id="orderPhone" type="tel" placeholder="Ej. 987 654 321"
                        class="w-full bg-dalia-50/70 border border-dalia-200 focus:border-dalia-600 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
               </div>
@@ -1002,9 +1002,9 @@
         const bannerHtml = `
           <div class="min-w-0 lg:col-span-4 ${isBannerRight ? 'lg:order-2' : 'lg:order-1'}">
             <div onclick="openCategoryView('${sec.key}')" role="button" tabindex="0"
-                 class="cat-zigzag-banner cursor-pointer aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px] rounded-2xl border border-dalia-200/80 shadow-sm text-white">
+                 class="cat-zigzag-banner cursor-pointer aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px] rounded-2xl border border-dalia-200/80 shadow-sm text-white bg-white">
               <img src="${escapeHtml(sec.image)}" alt="${escapeHtml(sec.title)}"
-                   class="absolute inset-0 w-full h-full object-cover photo-clean-crop" />
+                   class="absolute inset-0 w-full h-full object-contain p-2 pb-16 bg-white" />
               <div class="${overlayClass} absolute inset-0"></div>
               <span class="relative z-10 inline-block m-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-ink shadow-sm">
                 ${allInCat.length} arreglos · Desde S/ ${minPrice.toFixed(0)}
@@ -1026,9 +1026,9 @@
         const cardsHtml = topItems.map((p) => {
           return `
             <article class="carousel-card bg-white rounded-2xl border border-dalia-200/70 hover:border-dalia-500 overflow-hidden flex flex-col shadow-sm transition-all">
-              <div onclick="openProductModal(${p.id})" class="relative aspect-square bg-white overflow-hidden cursor-pointer">
+              <div onclick="openProductModal(${p.id})" class="relative aspect-square bg-white p-1.5 overflow-hidden cursor-pointer flex items-center justify-center">
                 <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy"
-                     class="w-full h-full object-cover photo-clean-crop photo-clean-crop-hover transition-transform duration-300" />
+                     class="w-full h-full object-contain photo-clean-crop-hover transition-transform duration-300" />
               </div>
               <div class="p-2.5 sm:p-3 flex flex-col flex-1 text-left">
                 <span class="text-[9px] font-semibold uppercase tracking-wider text-ink-muted truncate">${escapeHtml(getCategoryDisplayName(p))}</span>
