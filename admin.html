@@ -58,27 +58,18 @@
           <img src="assets/logo.jpg" alt="Dalia Florería" class="h-10 w-auto object-contain rounded" />
           <div>
             <h1 class="font-serif text-xl font-bold text-dalia-800 leading-none">Admin · Dalia Florería</h1>
-            <p id="unsavedStatus" class="text-[11px] text-ink-muted mt-0.5">Cambios guardados en vista previa local</p>
+            <p id="unsavedStatus" class="text-[11px] text-ink-muted mt-0.5">Conectado a www.daliafloreria.com</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <a href="index.html" target="_blank"
-             class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-50 hover:bg-dalia-100 border border-dalia-200 text-dalia-800 px-3 py-2 rounded-xl transition-colors">
+             class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-600 hover:bg-dalia-700 text-white px-4 py-2 rounded-xl shadow-sm transition-colors">
             <i class="fas fa-eye"></i> Ver tienda
           </a>
-          <button type="button" onclick="downloadProductsJs()"
-                  class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-600 hover:bg-dalia-700 text-white px-3 py-2 rounded-xl shadow-sm transition-colors">
-            <i class="fas fa-download"></i> Descargar products.js
-          </button>
-          <button type="button" onclick="downloadConfigJs()"
-                  class="inline-flex items-center gap-1.5 text-xs font-semibold bg-dalia-800 hover:bg-dalia-900 text-white px-3 py-2 rounded-xl shadow-sm transition-colors">
-            <i class="fas fa-download"></i> Descargar config.js
-          </button>
         </div>
       </div>
 
-      <!-- Tabs -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
         <button type="button" onclick="switchTab('orders')" id="tab-orders"
                 class="tab-btn active text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-dalia-200 bg-white text-ink transition-colors whitespace-nowrap">
@@ -96,22 +87,10 @@
                 class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-dalia-200 bg-white text-ink transition-colors whitespace-nowrap">
           <i class="fas fa-sliders mr-1.5"></i>Pagos y Datos
         </button>
-        <button type="button" onclick="resetToOriginalFiles()"
-                class="ml-auto text-xs text-red-600 hover:underline px-2 py-1 whitespace-nowrap">
-          Restaurar originales
-        </button>
       </div>
     </header>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-      <!-- Info Banner -->
-      <div class="mb-5 bg-dalia-50 border border-dalia-200 rounded-xl px-4 py-3 text-xs text-ink-muted flex items-start gap-2.5">
-        <i class="fas fa-circle-info text-dalia-600 mt-0.5"></i>
-        <p>
-          Todo lo que edites aquí se ve al instante al abrir <strong>«Ver tienda»</strong>. Cuando termines tus cambios, descarga
-          <strong>products.js</strong> y/o <strong>config.js</strong> y reemplázalos dentro de tu carpeta <code>data/</code> al subir a <strong>www.daliafloreria.com</strong>.
-        </p>
-      </div>
 
       <!-- TAB 0: PEDIDOS / COMPRAS -->
       <section id="panel-orders" class="space-y-4">
@@ -387,13 +366,28 @@
       return Array.isArray(window.CATALOG_PRODUCTS) ? JSON.parse(JSON.stringify(window.CATALOG_PRODUCTS)) : [];
     }
 
-    function persistLocal() {
+    let activePin = sessionStorage.getItem('dalia_admin_pin') || (config.adminPin || 'dalia2026');
+
+    async function persistToServer(target, data) {
       try {
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-      } catch (e) {
-        alert('El almacenamiento local del navegador está lleno por imágenes muy grandes. Descarga products.js y config.js para guardar tus cambios.');
-      }
+        localStorage.setItem(target === 'products' ? PRODUCTS_KEY : CONFIG_KEY, JSON.stringify(data));
+      } catch {}
+      try {
+        const res = await fetch('api/save.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: activePin, target, data })
+        });
+        const out = await res.json();
+        if (res.ok && out.ok) {
+          if (target === 'config' && data.adminPin) {
+            activePin = data.adminPin;
+            sessionStorage.setItem('dalia_admin_pin', activePin);
+          }
+          return true;
+        }
+      } catch {}
+      return false;
     }
 
     function handleLogin(e) {
@@ -401,7 +395,9 @@
       const pin = document.getElementById('pinInput').value.trim();
       const expected = config.adminPin || 'dalia2026';
       if (pin === expected) {
+        activePin = pin;
         sessionStorage.setItem(AUTH_KEY, '1');
+        sessionStorage.setItem('dalia_admin_pin', pin);
         showAdminApp();
       } else {
         document.getElementById('loginError').classList.remove('hidden');
@@ -576,7 +572,7 @@
       document.getElementById('prodModal').classList.add('hidden');
     }
 
-    function saveProductFromModal() {
+    async function saveProductFromModal() {
       const idRaw = document.getElementById('editProdId').value;
       const name = document.getElementById('editProdName').value.trim();
       const price = parseFloat(document.getElementById('editProdPrice').value);
@@ -611,19 +607,19 @@
         });
       }
 
-      persistLocal();
+      const saved = await persistToServer('products', products);
       renderAdminProducts();
       closeProductEditor();
-      showToast('Producto guardado en vista previa');
+      showToast(saved ? 'Producto publicado en vivo' : 'Producto guardado');
     }
 
-    function deleteProduct(id) {
+    async function deleteProduct(id) {
       const p = products.find(x => x.id === id);
       if (!p || !confirm(`¿Eliminar "${p.name}" del catálogo?`)) return;
       products = products.filter(x => x.id !== id);
-      persistLocal();
+      const saved = await persistToServer('products', products);
       renderAdminProducts();
-      showToast('Producto eliminado');
+      showToast(saved ? 'Producto eliminado en vivo' : 'Producto eliminado');
     }
 
     function populateConfigForms() {
@@ -653,7 +649,7 @@
       document.getElementById('prevSub').textContent = document.getElementById('cfgHeroSubtitle').value;
     }
 
-    function saveConfigFromForm() {
+    async function saveConfigFromForm() {
       config = {
         ...config,
         heroBannerImage: document.getElementById('cfgHeroBanner').value.trim(),
@@ -670,8 +666,8 @@
         adminPin: document.getElementById('cfgAdminPin').value.trim() || 'dalia2026',
         yapeQrImage: document.getElementById('cfgYapeQr').value.trim(),
       };
-      persistLocal();
-      showToast('Configuración guardada en vista previa');
+      const saved = await persistToServer('config', config);
+      showToast(saved ? 'Cambios publicados en vivo' : 'Configuración guardada');
     }
 
     function uploadImageToInput(event, targetInputId, maxWidth, onDone) {
