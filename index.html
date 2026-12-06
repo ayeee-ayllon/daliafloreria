@@ -58,7 +58,7 @@
       html { font-size: 12.5px; }
     }
     body {
-      background-color: #F6FBF8;
+      background-color: #FAF7F2;
       color: #132A1F;
       font-family: 'Inter', system-ui, sans-serif;
       max-width: 100%;
@@ -164,10 +164,10 @@
       background-color: #F0FDF4;
       box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
     }
-    .pay-card.selected-efectivo {
-      border-color: #0E7A4B;
-      background-color: #F3FAF6;
-      box-shadow: 0 0 0 2px rgba(14, 122, 75, 0.16);
+    .pay-card.selected-tarjeta {
+      border-color: #B4834E;
+      background-color: #FDF8F2;
+      box-shadow: 0 0 0 2px rgba(180, 131, 78, 0.18);
     }
 
     .hero-pay-pill.active {
@@ -380,37 +380,52 @@
               <span class="text-[11px] text-dalia-100/80">Dedicatoria incluida</span>
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-3">
-              <!-- YAPE -->
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <!-- YAPE / PLIN -->
               <div onclick="selectDefaultPayment('yape')" id="heroPay-yape" role="button" tabindex="0"
-                   class="hero-pay-pill cursor-pointer text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
+                   class="hero-pay-pill cursor-pointer text-left rounded-xl p-3.5 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
                 <div class="flex items-center justify-between mb-2">
                   <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yape text-white text-xs font-bold shadow-sm">
-                    Y
+                    Y/P
                   </span>
                   <button type="button" onclick="event.stopPropagation(); openYapeQrModal()"
-                          class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-yape hover:bg-yape-dark text-white transition-colors">
-                    <i class="fas fa-qrcode mr-1"></i>Ver QR
+                          class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-yape hover:bg-yape-dark text-white transition-colors">
+                    <i class="fas fa-qrcode mr-1"></i>QR
                   </button>
                 </div>
-                <div class="font-semibold text-sm">Pago por Yape</div>
+                <div class="font-semibold text-sm">Yape / Plin</div>
                 <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
-                  Escanea el QR o yapea al <strong class="font-semibold" data-yape-number>942 093 892</strong> y envía tu captura por WhatsApp.
+                  Escanea el QR o al <strong class="font-semibold" data-yape-number>942 093 892</strong> y envía tu captura por WSP.
                 </p>
               </div>
 
               <!-- CONTRA ENTREGA WSP -->
               <button type="button" onclick="selectDefaultPayment('contraentrega')" id="heroPay-contraentrega"
-                      class="hero-pay-pill active text-left rounded-xl p-4 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
+                      class="hero-pay-pill active text-left rounded-xl p-3.5 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
                 <div class="flex items-center justify-between mb-2">
                   <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#25D366] text-white text-sm shadow-sm">
                     <i class="fab fa-whatsapp"></i>
                   </span>
                   <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#25D366] text-white">Sin adelanto</span>
                 </div>
-                <div class="font-semibold text-sm">Pago contra entrega</div>
+                <div class="font-semibold text-sm">Contra entrega</div>
                 <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
-                  Directo a WhatsApp. Pagas al recibir por Yape o en efectivo <span class="opacity-90">(efectivo solo en velatorios)</span>.
+                  Pagas al recibir por Yape/Plin o en efectivo. Directo a WhatsApp.
+                </p>
+              </button>
+
+              <!-- TARJETA: LINK DE PAGO O POS -->
+              <button type="button" onclick="selectDefaultPayment('tarjeta')" id="heroPay-tarjeta"
+                      class="hero-pay-pill text-left rounded-xl p-3.5 border border-white/25 bg-white/10 hover:bg-white/20 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#C59560] text-white text-xs shadow-sm">
+                    <i class="fas fa-credit-card"></i>
+                  </span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C59560] text-white">Link / POS</span>
+                </div>
+                <div class="font-semibold text-sm">Tarjeta débito/crédito</div>
+                <p class="hero-pay-sub text-[11px] text-dalia-100/85 mt-1 leading-snug">
+                  Solicita <strong>Link de pago</strong> o <strong>POS (maquinita)</strong> directo por WhatsApp.
                 </p>
               </button>
             </div>
@@ -557,15 +572,18 @@
         <img src="assets/logo.jpg" alt="Dalia Florería" class="h-10 w-auto object-contain rounded" />
         <div>
           <p class="font-semibold text-ink">Dalia Florería · Lima, Perú</p>
-          <p>Yape · Pago contra entrega (WhatsApp · efectivo solo en velatorios)</p>
+          <p>Yape / Plin · Pago contra entrega · Tarjeta (Link de pago o POS)</p>
         </div>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-4">
         <a id="footerWspLink" href="https://wa.me/51942093892" target="_blank" class="font-semibold text-dalia-700 hover:underline flex items-center gap-1.5">
           <i class="fab fa-whatsapp text-[#25D366] text-base"></i> +51 942 093 892
         </a>
         <a id="footerMailLink" href="mailto:pedidos@daliafloreria.com" class="hover:text-dalia-700 flex items-center gap-1.5">
           <i class="fas fa-envelope text-dalia-600"></i> pedidos@daliafloreria.com
+        </a>
+        <a href="admin.html" class="text-ink-muted/70 hover:text-dalia-700 flex items-center gap-1">
+          <i class="fas fa-lock text-[10px]"></i> Admin
         </a>
       </div>
     </div>
@@ -604,21 +622,30 @@
             <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
               1. Elige tu método de pago
             </label>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
               <button type="button" onclick="setModalPayment('yape')" id="modalPay-yape"
-                      class="pay-card border border-dalia-200 rounded-xl p-3 text-center bg-white hover:border-yape">
-                <div class="w-8 h-8 mx-auto rounded-lg bg-yape text-white font-bold text-xs flex items-center justify-center mb-1.5">Y</div>
-                <div class="text-xs font-bold text-ink">Pago por Yape</div>
-                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">QR o número + WSP</div>
+                      class="pay-card border border-dalia-200 rounded-xl p-2.5 text-center bg-white hover:border-yape">
+                <div class="w-7 h-7 mx-auto rounded-lg bg-yape text-white font-bold text-[11px] flex items-center justify-center mb-1">Y/P</div>
+                <div class="text-[11px] sm:text-xs font-bold text-ink leading-tight">Yape / Plin</div>
+                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">QR o número</div>
               </button>
 
               <button type="button" onclick="setModalPayment('contraentrega')" id="modalPay-contraentrega"
-                      class="pay-card border border-dalia-200 rounded-xl p-3 text-center bg-white hover:border-green-500">
-                <div class="w-8 h-8 mx-auto rounded-lg bg-[#25D366] text-white text-sm flex items-center justify-center mb-1.5">
+                      class="pay-card border border-dalia-200 rounded-xl p-2.5 text-center bg-white hover:border-green-500">
+                <div class="w-7 h-7 mx-auto rounded-lg bg-[#25D366] text-white text-sm flex items-center justify-center mb-1">
                   <i class="fab fa-whatsapp"></i>
                 </div>
-                <div class="text-xs font-bold text-ink">Pago contra entrega</div>
-                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">Yape o efectivo (solo velatorios)</div>
+                <div class="text-[11px] sm:text-xs font-bold text-ink leading-tight">Contra entrega</div>
+                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">Yape/Plin o efectivo</div>
+              </button>
+
+              <button type="button" onclick="setModalPayment('tarjeta')" id="modalPay-tarjeta"
+                      class="pay-card border border-dalia-200 rounded-xl p-2.5 text-center bg-white hover:border-[#B4834E]">
+                <div class="w-7 h-7 mx-auto rounded-lg bg-[#C59560] text-white text-xs flex items-center justify-center mb-1">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="text-[11px] sm:text-xs font-bold text-ink leading-tight">Tarjeta</div>
+                <div class="text-[10px] text-ink-muted leading-tight mt-0.5">Link o POS</div>
               </button>
             </div>
 
@@ -627,12 +654,27 @@
               <p class="text-[11px] font-semibold text-green-900">¿Cómo prefieres pagar al recibir?</p>
               <div class="grid grid-cols-2 gap-2">
                 <label class="flex items-center gap-2 bg-white border border-green-200 rounded-lg px-2.5 py-2 cursor-pointer text-xs font-medium text-ink">
-                  <input type="radio" name="contraSub" value="yape_entrega" checked class="accent-green-600" />
-                  <span>Yape al recibir</span>
+                  <input type="radio" name="contraSub" value="yape_plin_entrega" checked class="accent-green-600" />
+                  <span>Yape / Plin al recibir</span>
                 </label>
                 <label class="flex items-center gap-2 bg-white border border-green-200 rounded-lg px-2.5 py-2 cursor-pointer text-xs font-medium text-ink">
-                  <input type="radio" name="contraSub" value="efectivo_velatorio" class="accent-green-600" />
-                  <span>Efectivo <span class="text-[10px] text-ink-muted">(solo velatorios)</span></span>
+                  <input type="radio" name="contraSub" value="efectivo_entrega" class="accent-green-600" />
+                  <span>Efectivo al recibir</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Sub-opción dentro de Tarjeta de débito / crédito -->
+            <div id="tarjetaSubBox" class="hidden mt-2.5 bg-[#FDF8F2] border border-[#E6D3BC] rounded-xl p-3 space-y-2">
+              <p class="text-[11px] font-semibold text-[#7A542B]">¿Cómo deseas pagar con tarjeta de débito / crédito?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 bg-white border border-[#E6D3BC] rounded-lg px-2.5 py-2 cursor-pointer text-xs font-medium text-ink">
+                  <input type="radio" name="tarjetaSub" value="link_pago" checked class="accent-[#B4834E]" />
+                  <span>Solicitar Link de pago</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white border border-[#E6D3BC] rounded-lg px-2.5 py-2 cursor-pointer text-xs font-medium text-ink">
+                  <input type="radio" name="tarjetaSub" value="pos_maquinita" class="accent-[#B4834E]" />
+                  <span>Solicitar POS (maquinita)</span>
                 </label>
               </div>
             </div>
@@ -738,7 +780,7 @@
       <div class="flex items-center justify-between px-5 py-4 border-b border-dalia-100">
         <div>
           <h2 class="font-serif text-2xl font-bold text-ink">Tu pedido</h2>
-          <p class="text-xs text-dalia-700 font-medium">Yape · Pago contra entrega</p>
+          <p class="text-xs text-dalia-700 font-medium">Yape/Plin · Contra entrega · Tarjeta</p>
         </div>
         <button onclick="closeCart()" class="p-2 text-ink-muted hover:text-ink">
           <i class="fas fa-times text-lg"></i>
@@ -802,7 +844,7 @@
     <div class="absolute inset-0 bg-dalia-900/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeYapeQrModal()">
       <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden" onclick="event.stopPropagation()">
         <div class="bg-yape px-4 py-3 flex items-center justify-between text-white">
-          <span class="font-semibold text-sm flex items-center gap-2"><i class="fas fa-qrcode"></i> Paga con Yape</span>
+          <span class="font-semibold text-sm flex items-center gap-2"><i class="fas fa-qrcode"></i> Paga con Yape / Plin</span>
           <button type="button" onclick="closeYapeQrModal()" class="text-white/80 hover:text-white"><i class="fas fa-times"></i></button>
         </div>
         <div class="p-4 text-center space-y-3">
@@ -1042,7 +1084,15 @@
           </div>
         `;
 
-        const sectionBg = isBlue ? 'bg-blue-50/70 border-blue-200/70' : 'bg-[#EAF5EF]/75 border-dalia-200/70';
+        const pastelPalette = [
+          'bg-[#F7EFE6]/90 border-[#E7D8C6]',   // Champagne pastel cálido
+          'bg-[#EDF5F0]/90 border-dalia-200/80',// Salvia suave
+          'bg-[#F7EFF2]/90 border-[#E8D5DC]',   // Rosa empolvado pastel
+          'bg-[#F7EFE6]/90 border-[#E7D8C6]',   // Champagne pastel cálido
+          'bg-[#EDF5F0]/90 border-dalia-200/80',// Salvia suave
+          'bg-[#EEF4FC]/90 border-blue-200/80', // Celeste pastel
+        ];
+        const sectionBg = isBlue ? pastelPalette[5] : pastelPalette[idx % 5];
         return `<div class="w-full min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl border ${sectionBg} p-3 sm:p-5"><div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">${bannerHtml}${carouselHtml}</div></div>`;
       }).join('');
     }
@@ -1137,14 +1187,15 @@
     }
 
     function selectDefaultPayment(method) {
-      preferredPayment = method === 'yape' ? 'yape' : 'contraentrega';
-      ['yape', 'contraentrega'].forEach(m => {
+      preferredPayment = ['yape', 'contraentrega', 'tarjeta'].includes(method) ? method : 'contraentrega';
+      ['yape', 'contraentrega', 'tarjeta'].forEach(m => {
         const el = document.getElementById(`heroPay-${m}`);
         if (el) el.classList.toggle('active', m === preferredPayment);
       });
       const labels = {
-        yape: 'Pago con Yape seleccionado',
-        contraentrega: 'Pago contra entrega (WhatsApp) seleccionado',
+        yape: 'Pago con Yape / Plin seleccionado',
+        contraentrega: 'Pago contra entrega seleccionado',
+        tarjeta: 'Pago con Tarjeta (Link / POS) seleccionado',
       };
       showToast(labels[preferredPayment]);
     }
@@ -1360,32 +1411,35 @@
     }
 
     function setModalPayment(method) {
-      modalPayment = method === 'yape' ? 'yape' : 'contraentrega';
-      ['yape', 'contraentrega'].forEach(m => {
+      modalPayment = ['yape', 'contraentrega', 'tarjeta'].includes(method) ? method : 'contraentrega';
+      ['yape', 'contraentrega', 'tarjeta'].forEach(m => {
         const btn = document.getElementById(`modalPay-${m}`);
         if (!btn) return;
-        btn.classList.remove('selected-yape', 'selected-contraentrega');
+        btn.classList.remove('selected-yape', 'selected-contraentrega', 'selected-tarjeta');
         if (m === modalPayment) btn.classList.add(`selected-${m}`);
       });
 
-      const subBox = document.getElementById('contraEntregaSubBox');
+      const contraSubBox = document.getElementById('contraEntregaSubBox');
+      const tarjetaSubBox = document.getElementById('tarjetaSubBox');
       const infoBox = document.getElementById('paymentInfoBox');
       const submitBtn = document.getElementById('checkoutSubmitBtn');
 
+      if (contraSubBox) contraSubBox.classList.toggle('hidden', modalPayment !== 'contraentrega');
+      if (tarjetaSubBox) tarjetaSubBox.classList.toggle('hidden', modalPayment !== 'tarjeta');
+
       if (modalPayment === 'yape') {
-        if (subBox) subBox.classList.add('hidden');
         infoBox.className = 'mt-2.5 rounded-xl p-3 text-xs leading-relaxed bg-yape-light border border-yape/25 text-ink';
         infoBox.innerHTML = `
           <div class="flex items-center gap-3">
-            <button type="button" onclick="openYapeQrModal()" class="flex-shrink-0 group relative" title="Ampliar QR Yape">
-              <img src="${STORE_CONFIG.yapeQrImage}" alt="QR Yape"
+            <button type="button" onclick="openYapeQrModal()" class="flex-shrink-0 group relative" title="Ampliar QR Yape / Plin">
+              <img src="${STORE_CONFIG.yapeQrImage}" alt="QR Yape / Plin"
                    class="w-20 h-20 object-cover rounded-xl border-2 border-yape/30 shadow-sm group-hover:scale-105 transition-transform" />
               <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded">
                 <i class="fas fa-expand-alt"></i>
               </span>
             </button>
             <div class="flex-1 min-w-0">
-              <p class="font-bold text-yape text-sm">Yapea escaneando el QR</p>
+              <p class="font-bold text-yape text-sm">Yapea o Plinea escaneando el QR</p>
               <p class="text-ink font-semibold text-[11px] truncate">${STORE_CONFIG.yapeHolder}</p>
               <p class="text-ink-muted text-[11px]">N° ${STORE_CONFIG.yapeNumber}</p>
               <div class="flex flex-wrap gap-1.5 mt-2">
@@ -1401,22 +1455,31 @@
             </div>
           </div>
           <p class="mt-2 text-[11px] text-ink-muted">
-            Al confirmar se abrirá WhatsApp con tu pedido listo para adjuntar tu captura de Yape y activar seguimiento.
+            Al confirmar se abrirá WhatsApp con tu pedido listo para adjuntar tu captura de Yape o Plin y activar seguimiento.
           </p>
         `;
         submitBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-sm text-white shadow-md transition-all bg-yape hover:bg-yape-dark';
-        submitBtn.innerHTML = `<i class="fab fa-whatsapp text-base"></i> Confirmar pago con Yape por WhatsApp`;
-      } else {
-        if (subBox) subBox.classList.remove('hidden');
+        submitBtn.innerHTML = `<i class="fab fa-whatsapp text-base"></i> Confirmar pago con Yape / Plin por WhatsApp`;
+      } else if (modalPayment === 'contraentrega') {
         infoBox.className = 'mt-2.5 rounded-xl p-3 text-xs leading-relaxed bg-green-50 border border-green-200 text-ink';
         infoBox.innerHTML = `
           <p class="font-bold text-green-800"><i class="fas fa-shield-check mr-1"></i>Pago contra entrega · Sin adelantos</p>
           <p class="text-ink-muted text-[11px] mt-0.5">
-            Tu pedido va directo a nuestro WhatsApp. Pagas al recibir por Yape o en efectivo (<strong>efectivo disponible solo para entregas en velatorios</strong>).
+            Tu pedido va directo a nuestro WhatsApp. Pagas al recibir el arreglo por Yape/Plin o en efectivo.
           </p>
         `;
         submitBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-sm text-white shadow-md transition-all bg-[#25D366] hover:bg-[#1ebe5c]';
         submitBtn.innerHTML = `<i class="fab fa-whatsapp text-lg"></i> Pedir Contra Entrega por WhatsApp`;
+      } else {
+        infoBox.className = 'mt-2.5 rounded-xl p-3 text-xs leading-relaxed bg-[#FDF8F2] border border-[#E6D3BC] text-ink';
+        infoBox.innerHTML = `
+          <p class="font-bold text-[#7A542B]"><i class="fas fa-credit-card mr-1"></i>Tarjeta de débito o crédito</p>
+          <p class="text-ink-muted text-[11px] mt-0.5">
+            Al confirmar enviaremos tu pedido a WhatsApp solicitando el <strong>Link de pago</strong> o el <strong>POS (maquinita)</strong> según lo que elijas arriba.
+          </p>
+        `;
+        submitBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-xl text-sm text-white shadow-md transition-all bg-[#B4834E] hover:bg-[#996D3E]';
+        submitBtn.innerHTML = `<i class="fab fa-whatsapp text-lg"></i> Solicitar Link de pago / POS por WhatsApp`;
       }
     }
 
@@ -1589,14 +1652,47 @@
       whiteFlower: String.fromCodePoint(0x1F4AE), // 💮
     };
 
+    function getSelectedPaymentLabel(method) {
+      if (method === 'yape') return `Yape / Plin (${STORE_CONFIG.yapeNumber} - ${STORE_CONFIG.yapeHolder})`;
+      if (method === 'contraentrega') {
+        const contraSub = document.querySelector('input[name="contraSub"]:checked')?.value || 'yape_plin_entrega';
+        return contraSub === 'efectivo_entrega'
+          ? 'Pago contra entrega - Efectivo al recibir'
+          : 'Pago contra entrega - Yape / Plin al recibir';
+      }
+      const tarjetaSub = document.querySelector('input[name="tarjetaSub"]:checked')?.value || 'link_pago';
+      return tarjetaSub === 'pos_maquinita'
+        ? 'Tarjeta de debito/credito - Solicitar POS (maquinita)'
+        : 'Tarjeta de debito/credito - Solicitar Link de pago';
+    }
+
+    function recordOrderToServer(items, methodLabel, details) {
+      const total = items.reduce((s, i) => s + Number(i.price) * i.qty, 0);
+      const payload = {
+        action: 'create',
+        paymentMethod: methodLabel,
+        total,
+        customerName: details.name,
+        customerPhone: details.phone,
+        deceased: details.deceased,
+        ribbon: details.ribbon,
+        address: details.address,
+        datetime: details.datetime,
+        items: items.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: Number(i.price) })),
+      };
+      try {
+        fetch('api/orders.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        }).catch(() => {});
+      } catch {}
+    }
+
     function buildOrderSummary(items, method, details) {
       const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-      const contraSub = document.querySelector('input[name="contraSub"]:checked')?.value || 'yape_entrega';
-      const methodLabel =
-        method === 'yape' ? `Yape (${STORE_CONFIG.yapeNumber} - ${STORE_CONFIG.yapeHolder})` :
-        contraSub === 'efectivo_velatorio'
-          ? 'Pago contra entrega - Efectivo (Solo velatorios)'
-          : 'Pago contra entrega - Yape al recibir';
+      const methodLabel = getSelectedPaymentLabel(method);
 
       let text = `${EMOJI.flower} *NUEVO PEDIDO - ${STORE_CONFIG.name.toUpperCase()}*\n`;
       text += `----------------------------\n\n`;
@@ -1650,29 +1746,26 @@
       const firstItemName = items.length === 1 ? items[0].name : `${items[0].name} (+${items.length - 1} mas)`;
       saveLastOrderMeta(firstItemName);
 
+      const methodLabel = getSelectedPaymentLabel(modalPayment);
+      recordOrderToServer(items, methodLabel, details);
+
       const summary = buildOrderSummary(items, modalPayment, details);
       lastOrderText = summary;
 
+      let closing = '';
       if (modalPayment === 'yape') {
-        const closing = `\n\n*Listo para confirmar:* En un momento adjunto la captura de mi Yape. Por favor confirmenme la recepcion y envienme la foto del arreglo antes del despacho. Muchas gracias.`;
-        closeCheckoutModal();
-        openWhatsAppMessage(summary + closing);
+        closing = `\n\n*Listo para confirmar:* En un momento adjunto la captura de mi Yape / Plin. Por favor confirmenme la recepcion y envienme la foto del arreglo antes del despacho. Muchas gracias.`;
       } else if (modalPayment === 'contraentrega') {
-        const closing = `\n\n*Confirmacion contra entrega:* Por favor confirmenme disponibilidad y horario de entrega. Quedo atento(a) a la foto del arreglo antes del envio. Muchas gracias.`;
-        closeCheckoutModal();
-        openWhatsAppMessage(summary + closing);
+        closing = `\n\n*Confirmacion contra entrega:* Por favor confirmenme disponibilidad y horario de entrega. Quedo atento(a) a la foto del arreglo antes del envio. Muchas gracias.`;
       } else {
-        // Efectivo -> Correo + Seguimiento al cliente por WhatsApp
-        const subject = `Pedido en Efectivo - ${STORE_CONFIG.name}${details.name ? ' - ' + details.name : ''}`;
-        const plainBody = summary.replace(/\*/g, '').replace(/_/g, '') + `\n\nSolicito confirmacion y seguimiento de mi pedido por WhatsApp.`;
-        const mailtoUrl = `mailto:${STORE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
-
-        lastOrderTrackingMsg = `Hola *${STORE_CONFIG.name}*, acabo de enviar mi pedido en efectivo al correo (${STORE_CONFIG.email}) y deseo activar el *seguimiento por WhatsApp*:\n\n${summary}\n\nQuedo atento(a) a la foto del arreglo antes de salir. Gracias.`;
-
-        window.location.href = mailtoUrl;
-        document.getElementById('checkoutFormView').classList.add('hidden');
-        document.getElementById('emailSentView').classList.remove('hidden');
+        const tarjetaSub = document.querySelector('input[name="tarjetaSub"]:checked')?.value || 'link_pago';
+        closing = tarjetaSub === 'pos_maquinita'
+          ? `\n\n*Solicitud de POS (maquinita):* Por favor enviar el POS al momento de la entrega para pagar con tarjeta y confirmar disponibilidad. Muchas gracias.`
+          : `\n\n*Solicitud de Link de pago:* Por favor envienme el link de pago para completar mi compra con tarjeta y confirmar disponibilidad. Muchas gracias.`;
       }
+
+      closeCheckoutModal();
+      openWhatsAppMessage(summary + closing);
     }
 
     function sendTrackingAfterEmail() {
